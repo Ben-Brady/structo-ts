@@ -9,7 +9,13 @@ export function assertInRange<T extends number | bigint>(value: T, start: T, end
     }
 }
 
-export function assertInteger(value: number | bigint) {
+export function assertNonNegative<T extends number | bigint>(value: T) {
+    if (value < 0) {
+        throw new Error(`${value} is negative`);
+    }
+}
+
+export function assertInteger(value: number) {
     if (!Number.isInteger(value)) {
         throw new Error(`${value} is not an integer`);
     }
