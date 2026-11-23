@@ -54,3 +54,5 @@ export { asTypedArray } from "./transforms/asTypedArray/asTypedArray.ts";
 export { asUtf8 } from "./transforms/asUtf8/asUtf8.ts";
 export { literal } from "./transforms/literal/literal.ts";
 export { enum } from "./transforms/enum/enum.ts";
+
+export { fixedAscii, asciiLiteral } from "./recipies.ts";
