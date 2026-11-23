@@ -24,10 +24,11 @@ export function createTestingUtils(expect: ExpectType) {
         value: NoInfer<T>;
         expected?: NoInfer<T>;
     }) {
-        const { serializer, value, expected } = options;
+        const { serializer, value, expected = value } = options;
+
         const data = st.write(serializer, value);
         const newValue = st.read(serializer, data);
-        expect(newValue).toEqual((expected ?? value) as unknown as T);
+        expect(newValue).toEqual(expected);
     }
 
     function assertEncodesAs<T>(options: {
