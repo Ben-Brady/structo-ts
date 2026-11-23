@@ -14,12 +14,8 @@ import { st } from "../../index.ts";
  * @group Transforms
  */
 export function asDate(type: st.Serializer<number>): st.Serializer<Date> {
-    return {
-        size: type.size,
-        estimateSize: !type.estimateSize //
-            ? undefined
-            : (value) => type.estimateSize!(value.getTime()),
-        read: (ctx) => new Date(type.read(ctx)),
-        write: (ctx, value) => type.write(ctx, Math.floor(value.getTime())),
-    };
+    return st.encodeAs(type, {
+        decode: (v) => new Date(v),
+        encode: (v) => v.getTime(),
+    });
 }
