@@ -25,9 +25,9 @@ const definitionSymbol = Symbol();
  *
  * @group Containers
  */
-export function fastObject<T extends Record<string, st.Serializer<any>>>(
-    definition: T,
-): st.Serializer<InferObject<T>> {
+export function fastObject<T extends Record<string, any>>(definition: {
+    [Key in keyof T]: st.Serializer<T[Key]>;
+}): st.Serializer<T> {
     let ids: string[] = [];
     let serializers: st.Serializer<any>[] = [];
 

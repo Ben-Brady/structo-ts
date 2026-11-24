@@ -1,9 +1,5 @@
 import { st } from "../../index.ts";
 
-type InferObject<T extends Record<string, st.Serializer<any>>> = {
-    [Key in keyof T]: st.Infer<T[Key]>;
-} & {};
-
 /**
  * `st.object` is similar to a C struct without any padding, values are stored in the order defined
  *
@@ -17,9 +13,9 @@ type InferObject<T extends Record<string, st.Serializer<any>>> = {
  *
  * @group Containers
  */
-export function object<T extends Record<string, st.Serializer<any>>>(
-    definition: T,
-): st.Serializer<InferObject<T>> {
+export function object<T extends Record<string, any>>(definition: {
+    [Key in keyof T]: st.Serializer<T[Key]>;
+}): st.Serializer<T> {
     return {
         size: computeSize(definition),
         estimateSize: (value) => {
@@ -45,7 +41,7 @@ export function object<T extends Record<string, st.Serializer<any>>>(
                 ctx.popPath();
             }
 
-            return output as InferObject<T>;
+            return output as InferObjectDef<T>;
         },
     };
 }
