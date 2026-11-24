@@ -42,6 +42,16 @@ export function createTestingUtils(expect: ExpectType) {
         expect(bytes).toEqual(Array.from(expected));
     }
 
+    function assertDecodesFrom<T>(options: {
+        serializer: st.Serializer<T>;
+        expected: NoInfer<T>;
+        data: number[] | Uint8Array;
+    }) {
+        const { serializer, expected, data } = options;
+        const value = st.read(serializer, new Uint8Array(data).buffer);
+        expect(value).toEqual(expected);
+    }
+
     function assertSerializerSize<T>(options: {
         serializer: st.Serializer<T>;
         size: number | undefined;
@@ -82,6 +92,7 @@ export function createTestingUtils(expect: ExpectType) {
 
     return {
         readWrite,
+        assertDecodesFrom,
         assertEncodesAndDecodes,
         assertEncodesAs,
         assertEncodesAsSize,

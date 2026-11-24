@@ -52,7 +52,8 @@ export { asDate } from "./transforms/asDate/asDate.ts";
 export { asHex } from "./transforms/asHex/asHex.ts";
 export { asTypedArray } from "./transforms/asTypedArray/asTypedArray.ts";
 export { asUtf8 } from "./transforms/asUtf8/asUtf8.ts";
-export { literal } from "./transforms/literal/literal.ts";
-export { enum } from "./transforms/enum/enum.ts";
+export { asStringEnum } from "./transforms/asStringEnum/asStringEnum.ts";
+export { asLiteral, literal } from "./transforms/literal/literal.ts";
+export { asEnum, enum } from "./transforms/enum/enum.ts";
 
 export { fixedAscii, asciiLiteral } from "./recipies.ts";
