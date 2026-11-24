@@ -45,13 +45,13 @@ describe("st.string", () => {
         });
     });
 
-    // it("works on long strings", () => {
-    //     const serializer = st.string(st.u32());
-    //     const value =  "A".repeat(2 ** 24)
-    //     const parsedData = st.read(serializer,st.write(serializer, value))
+    it("works on long strings", () => {
+        const serializer = st.string(st.u32());
+        const value = "A".repeat(2 ** 24);
+        const parsedData = st.read(serializer, st.write(serializer, value));
 
-    //     expect(parsedData).toBe(value)
-    // });
+        expect(parsedData == value).toBe(true);
+    });
 
     it("works on strings near scratch size", () => {
         const serializer = st.string(st.u32());

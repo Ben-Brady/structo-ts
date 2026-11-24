@@ -47,13 +47,13 @@ describe("st.fastString", () => {
         });
     });
 
-    // it("works on long strings", () => {
-    //     const serializer = st.fastString(st.u32());
-    //     const value =  "A".repeat(2 ** 24)
-    //     const parsedData = st.read(serializer,st.write(serializer, value))
+    it("works on long strings", () => {
+        const serializer = st.fastString(st.u32());
+        const value = "A".repeat(2 ** 24);
+        const parsedData = st.read(serializer, st.write(serializer, value));
 
-    //     expect(parsedData).toBe(value)
-    // });
+        expect(parsedData == value).toBe(true);
+    });
 
     it("errors on too long strings", () => {
         assertEncodeThrows({
