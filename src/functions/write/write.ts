@@ -54,7 +54,16 @@ export function write<T>(
 ): ArrayBuffer {
     let initialSize = options?.initialSize ?? serializer.size ?? serializer.estimateSize?.(value);
     if (Number.isNaN(initialSize)) {
-        console.error("Got NaN from initialSize/serializer.size/serializer.estimateSize");
+        if (Number.isNaN(options?.initialSize)) {
+            console.error("Got NaN from initialSize");
+        }
+        if (Number.isNaN(serializer.size)) {
+            console.error("Got NaN from serializer.size");
+        }
+        if (Number.isNaN(serializer.estimateSize?.(value))) {
+            console.error("Got NaN from serializer.estimateSize");
+        }
+
         initialSize = 0;
     }
 
