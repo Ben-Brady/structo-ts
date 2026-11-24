@@ -8,7 +8,7 @@
         "includeCategories": false,
         "includeFolders": false
     },
-    "headings": {"document": true},
+    "headings": { "document": true },
 
     "plugin": ["typedoc-material-theme"],
     "themeColor": "#cb9820",
@@ -23,8 +23,7 @@
         "Types",
         "Number",
         "String / Bytes",
-        "Object",
-        "Array",
+        "Containers",
         "Transforms",
         "Utilities",
         "Memory"

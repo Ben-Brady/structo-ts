@@ -175,8 +175,16 @@
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="assertinrange"><span class="tsd-kind-call-signature">assertInRange</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#assertinranget">T</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">bigint</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#assertinranget">T</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">start</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#assertinranget">T</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">end</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#assertinranget">T</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#assertinrange" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A group of serializer helper functions
-These are shared functions to help reduce bundle size</p>
+<div class="tsd-comment tsd-typography"><p>Throws an error with an appropriate error message if less than zero.</p>
+<ul>
+<li>Inclusive for upper bound</li>
+<li>Exclusive for lower bound</li>
+</ul>
+<hr>
+<pre><code class="ts"><span class="hl-4">ts</span><span class="hl-1">.</span><span class="hl-4">helpers</span><span class="hl-1">.</span><span class="hl-0">assertInRange</span><span class="hl-1">(</span><span class="hl-4">value</span><span class="hl-1">, </span><span class="hl-9">0</span><span class="hl-1">, </span><span class="hl-9">2</span><span class="hl-1">**</span><span class="hl-9">8</span><span class="hl-1">)</span><br/><span class="hl-4">ts</span><span class="hl-1">.</span><span class="hl-4">helpers</span><span class="hl-1">.</span><span class="hl-0">assertInRange</span><span class="hl-1">(</span><span class="hl-4">value</span><span class="hl-1">, </span><span class="hl-9">0</span><span class="hl-5">n</span><span class="hl-1">, </span><span class="hl-9">2</span><span class="hl-5">n</span><span class="hl-1"> ** </span><span class="hl-9">8</span><span class="hl-5">n</span><span class="hl-1">)</span>
+</code><button type="button">Copy</button></pre>
+
+<p><code>Error: 15234234 is outisde range of 0-255</code></p>
 </div>
 <section class="tsd-panel">
 <h4>Type Parameters</h4>
@@ -190,7 +198,7 @@ These are shared functions to help reduce bundle size</p>
 <li><span><span class="tsd-kind-parameter">end</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#assertinranget">T</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Ben-Brady/structo-ts/blob/e831956b73e5aff5d72fb84a70dacf58628a0406/src/helpers.ts#L6">helpers.ts:6</a></li></ul></aside></div></li></ul></section></div>
+<li>Defined in <a href="https://github.com/Ben-Brady/structo-ts/blob/eeb50dbd1888267a7b18b2f6d2668d948c7cd475/src/helpers.ts#L21">helpers.ts:21</a></li></ul></aside></div></li></ul></section></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
