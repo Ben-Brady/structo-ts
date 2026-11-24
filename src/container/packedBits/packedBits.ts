@@ -19,7 +19,7 @@ const objEntries = Object.entries as <TKey extends string, TVal>(
  * })
  * ```
  *
- * @group Object
+ * @group Containers
  */
 export function packedBits<T extends string>(
     definition: Record<T, { bits: number }>,

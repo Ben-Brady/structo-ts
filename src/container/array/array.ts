@@ -9,7 +9,7 @@ import { st } from "../../index.ts";
  * st.array(st.u32(), User)
  * ```
  *
- * @group Array
+ * @group Containers
  *
  */
 export function array<T>(

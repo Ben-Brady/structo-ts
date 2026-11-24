@@ -23,7 +23,7 @@ const definitionSymbol = Symbol();
  *
  * > **DANGER**: Do not use dynamic keys as it a potential RCE vector due to using `eval`, please use static keys
  *
- * @group Object
+ * @group Containers
  */
 export function fastObject<T extends Record<string, st.Serializer<any>>>(
     definition: T,

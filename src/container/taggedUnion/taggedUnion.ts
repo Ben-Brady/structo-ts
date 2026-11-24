@@ -21,7 +21,7 @@ type InferUnion<Tag extends keyof any, Variants extends Record<Tag, st.Serialize
  * })
  * ```
  *
- * @group Utilities
+ * @group Containers
  */
 export function taggedUnion<
     Tag extends PropertyKey, //

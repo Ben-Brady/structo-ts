@@ -11,7 +11,7 @@ import { st } from "../../index.ts";
  * st.exhaustiveArray(st.string(st.u8()))
  * ```
  *
- * @group Array
+ * @group Containers
  */
 export function exhaustiveArray<T>(type: st.Serializer<T>): st.Serializer<T[]> {
     return {

@@ -7,7 +7,7 @@ import { st } from "../../index.ts";
  * st.fixedArray(16, st.f64())
  * ```
  *
- * @group Array
+ * @group Containers
  */
 export function fixedArray<T>(size: number, type: st.Serializer<T>): st.Serializer<T[]> {
     return {
