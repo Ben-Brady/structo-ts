@@ -14,6 +14,8 @@ import { st } from "../../index.ts";
  * @group Transforms
  */
 export function asHex(type: st.Serializer<Uint8Array>): st.Serializer<string> {
+    st.helpers.assertSupported(Uint8Array.fromHex, "Uint8Array.fromHex/toHex");
+
     return {
         size: type.size,
         read: (ctx) => type.read(ctx).toHex().toUpperCase(),

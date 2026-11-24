@@ -14,6 +14,8 @@ import { st } from "../../index.ts";
  * @group Transforms
  */
 export function asBase64(type: st.Serializer<Uint8Array>): st.Serializer<string> {
+    st.helpers.assertSupported(Uint8Array.fromBase64, "Uint8Array.fromBase64/toBase64");
+
     return st.encodeAs(type, {
         encode: (v: string) => Uint8Array.fromBase64(v),
         decode: (v: Uint8Array) => v.toBase64(),
