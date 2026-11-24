@@ -34,10 +34,6 @@ export function array<T>(
         },
         write: (ctx, value) => {
             length.write(ctx, value.length);
-            if (type.size) {
-                ctx.reserve(value.length * type.size);
-            }
-
             for (let i = 0; i < value.length; i++) {
                 ctx.pushPath(i);
                 type.write(ctx, value[i]);
