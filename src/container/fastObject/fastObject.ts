@@ -1,9 +1,5 @@
 import { st } from "../../index.ts";
 
-type InferObject<T extends Record<string, st.Serializer<any>>> = {
-    [Key in keyof T]: st.Infer<T[Key]>;
-};
-
 const definitionSymbol = Symbol();
 
 /**

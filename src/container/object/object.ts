@@ -41,7 +41,7 @@ export function object<T extends Record<string, any>>(definition: {
                 ctx.popPath();
             }
 
-            return output as InferObjectDef<T>;
+            return output as T;
         },
     };
 }
