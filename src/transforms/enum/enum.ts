@@ -15,7 +15,7 @@ const header = st.object({
 
 @group Transforms
 */
-function enum_<TType, const TLiteral extends TType>(
+export function asEnum<TType, const TLiteral extends TType>(
     type: st.Serializer<TType>,
     values: TLiteral[],
 ): st.Serializer<TLiteral> {
@@ -31,4 +31,5 @@ function enum_<TType, const TLiteral extends TType>(
     });
 }
 
-export { enum_ as enum };
+/**@deprecated renamed to `st.asLiteral` */
+export { asEnum as enum };

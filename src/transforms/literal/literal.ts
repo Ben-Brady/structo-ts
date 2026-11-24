@@ -15,7 +15,7 @@ const header = st.object({
 
 @group Transforms
 */
-export function literal<TType, const TLiteral extends TType>(
+export function asLiteral<TType, const TLiteral extends TType>(
     type: st.Serializer<TType>,
     value: TLiteral,
 ): st.Serializer<TLiteral> {
@@ -30,3 +30,6 @@ export function literal<TType, const TLiteral extends TType>(
         },
     });
 }
+
+/**@deprecated renamed to `st.asLiteral` */
+export const literal = asLiteral
