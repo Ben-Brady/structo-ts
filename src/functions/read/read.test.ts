@@ -18,6 +18,12 @@ describe("st.read", () => {
         }
     });
 
+    it("Reads with offset work correctly", () => {
+        const data = st.write(st.fixedArray(2, st.u8()), [100, 20]);
+        expect(st.read(st.u8(), data, { offset: 0 })).toBe(100);
+        expect(st.read(st.u8(), data, { offset: 1 })).toBe(20);
+    });
+
     it("throws exceptions correctly", () => {
         expect(() => {
             const AlwaysErrors = {

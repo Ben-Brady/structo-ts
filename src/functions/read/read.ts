@@ -28,17 +28,24 @@ import { throwSerializationError } from "../utils.ts";
 export function read<T>(
     serializer: Serializer<T>,
     buffer: ArrayBuffer | SharedArrayBuffer,
-    offset?: number,
+    options?: {
+        offset?: number;
+        disableErrorReporting?: boolean;
+    },
 ): T {
-    offset ??= 0;
+    const { offset = 0, disableErrorReporting } = options ?? {};
     const path: (string | number)[] = [];
     const ctx: ReaderContext = {
         offset,
         buffer,
         view: new DataView(buffer),
         bytes: new Uint8Array(buffer),
-        pushPath: (key) => path.push(key),
-        popPath: () => path.pop(),
+        pushPath: disableErrorReporting
+            ? () => {} //
+            : (key) => path.push(key),
+        popPath: disableErrorReporting
+            ? () => {} //
+            : () => path.pop(),
     };
 
     try {
