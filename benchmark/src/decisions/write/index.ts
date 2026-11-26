@@ -14,8 +14,8 @@ import * as regular from "./regular.ts";
 
 type User = st.Infer<typeof User>;
 const User = st.fastObject({
-    id: st.fastString(st.u16()),
-    name: st.fastString(st.u16()),
+    id: st.string(st.u16()),
+    name: st.string(st.u16()),
     createdAt: st.u32(),
     tags: st.array(st.u16(), st.string(st.u16())),
 });
