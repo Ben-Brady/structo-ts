@@ -1,26 +1,26 @@
 import type { st } from "../../index.ts";
 
 /**
-
+*
 Lets you generate an encoder transform by providing a encode and decode function
-
-- `decode` is done when reading
-- `encode` is done when writing
-
----
-
-```ts
-export function asHex(type: st.Serializer<Uint8Array>) {
-    return st.encodeAs(type, {
-        encode: (v) => Uint8Array.fromHex(v),
-        decode: (v) => v.toHex().toUpperCase(),
-    });
-}
-
-asHex(st.bytes(st.u32()))
-```
-
-@group Transforms
+*
+* - `decode` is done when reading
+* - `encode` is done when writing
+*
+* ---
+*
+* ```ts
+* export function asHex(type: st.Serializer<Uint8Array>) {
+*     return st.encodeAs(type, {
+*         encode: (v) => Uint8Array.fromHex(v),
+*         decode: (v) => v.toHex().toUpperCase(),
+*     });
+* }
+* 
+* asHex(st.bytes(st.u32()))
+* ```
+*
+* @group Utilities
 */
 export function encodeAs<TIn, TOut>(
     type: st.Serializer<TOut>,
