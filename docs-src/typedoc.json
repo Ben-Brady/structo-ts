@@ -26,7 +26,8 @@
         "Containers",
         "Transforms",
         "Utilities",
-        "Memory"
+        "Memory",
+        "Recipies"
     ],
     "intentionallyNotExported": [
         "InferObject",

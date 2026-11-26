@@ -1,4 +1,4 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>modify | @nnilky/structo - v1.5.2</title><meta name="description" content="Documentation for @nnilky/structo"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script><style>
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Changelog | @nnilky/structo - v1.5.2</title><meta name="description" content="Documentation for @nnilky/structo"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script><style>
 @media (prefers-color-scheme: dark) {
   :root {
     --md-sys-color-primary: #f6be46;
@@ -166,38 +166,84 @@
 <div class="col-content">
 <div class="tsd-page-title">
 <ul class="tsd-breadcrumb" aria-label="Breadcrumb">
-<li><a href="../modules/index.html">index</a></li>
-<li><a href="" aria-current="page">modify</a></li></ul>
-<h1 class="deprecated">Function modify</h1></div>
-<section class="tsd-panel">
-<ul class="tsd-signatures">
-<li class="">
-<div class="tsd-signature tsd-anchor-link" id="modify"><span class="tsd-kind-call-signature">modify</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#modifyt">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">type</span><span class="tsd-signature-symbol">:</span> <a href="../types/index.Serializer.html" class="tsd-signature-type tsd-kind-type-alias">Serializer</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#modifyt">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#modifyt">T</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#modifyt">T</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../types/index.Serializer.html" class="tsd-signature-type tsd-kind-type-alias">Serializer</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#modifyt">T</a><span class="tsd-signature-symbol">&gt;</span><a href="#modify" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
-<div class="tsd-description">
-<div class="tsd-comment tsd-typography"><p>A readonly modification function, useful for sizes or offsets.
-This is mainly intended for handling reading of existing data formats
-such as RIFF, try not to use this for purpose made formats.</p>
-<p>If you want a writable value, use <code>st.encodeAs</code> instead</p>
-<pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">HEADER_OFFSET</span><span class="hl-1"> = </span><span class="hl-9">8</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">HeaderSize</span><span class="hl-1"> = </span><span class="hl-4">st</span><span class="hl-1">.</span><span class="hl-0">modify</span><span class="hl-1">(</span><span class="hl-4">st</span><span class="hl-1">.</span><span class="hl-0">u32</span><span class="hl-1">(), </span><span class="hl-4">v</span><span class="hl-1"> </span><span class="hl-5">=&gt;</span><span class="hl-1"> </span><span class="hl-4">v</span><span class="hl-1"> + </span><span class="hl-6">HEADER_SIZE</span><span class="hl-1">),</span><br/><span class="hl-6">const</span><span class="hl-1"> Header = </span><span class="hl-4">st</span><span class="hl-1">.</span><span class="hl-0">bytes</span><span class="hl-1">(</span><span class="hl-4">HeaderSize</span><span class="hl-1">)</span>
-</code><button type="button">Copy</button></pre>
-
-</div>
-<section class="tsd-panel">
-<h4>Type Parameters</h4>
-<ul class="tsd-type-parameter-list">
-<li><span id="modifyt"><span class="tsd-kind-type-parameter">T</span></span></li></ul></section>
-<div class="tsd-parameters">
-<h4 class="tsd-parameters-title">Parameters</h4>
-<ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">type</span>: <a href="../types/index.Serializer.html" class="tsd-signature-type tsd-kind-type-alias">Serializer</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#modifyt">T</a><span class="tsd-signature-symbol">&gt;</span></span></li>
-<li><span><span class="tsd-kind-parameter">callback</span>: <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#modifyt">T</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#modifyt">T</a></span></li></ul></div>
-<h4 class="tsd-returns-title">Returns <a href="../types/index.Serializer.html" class="tsd-signature-type tsd-kind-type-alias">Serializer</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#modifyt">T</a><span class="tsd-signature-symbol">&gt;</span></h4>
-<div class="tsd-comment tsd-typography">
-<div class="tsd-tag-deprecated">
-<h4 class="tsd-anchor-link" id="deprecated">Deprecated<a href="#deprecated" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>use <code>st.encodeAs</code> instead with an error on <code>encode</code></p>
-</div></div><aside class="tsd-sources">
+<li><a href="" aria-current="page">Changelog</a></li></ul>
+<h1>Changelog</h1></div>
+<div class="tsd-panel tsd-typography"><!--
+[#fffffff](https://github.com/Ben-Brady/structo-ts/commit/ffffffffffffffffffffffffffffffffffffffff)
+-->
+<h2 id="160" class="tsd-anchor-link">1.6.0<a href="#160" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><strong>Additions:</strong></p>
 <ul>
-<li>Defined in <a href="https://github.com/Ben-Brady/structo-ts/blob/eeb50dbd1888267a7b18b2f6d2668d948c7cd475/src/utilities/modify/modify.ts#L19">utilities/modify/modify.ts:19</a></li></ul></aside></div></li></ul></section></div>
+<li>Added <code>st.asStringEnum</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/b850b305d36b2e337e58cbbb629258a5ac8650e3">#b850b30</a></li>
+<li>Added <code>st.objectUnion</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/b850b305d36b2e337e58cbbb629258a5ac8650e3">#b850b30</a></li>
+<li>Added <code>st.fixedAscii</code> recipe. <a href="https://github.com/Ben-Brady/structo-ts/commit/fc82e721c052d956d24e939de64bba87ec0da7fb">#fc82e72</a></li>
+<li>Added <code>st.asciiLiteral</code> recipe. <a href="https://github.com/Ben-Brady/structo-ts/commit/fc82e721c052d956d24e939de64bba87ec0da7fb">#fc82e72</a></li>
+<li>Merged <code>st.enum/st.literal</code> -&gt; <code>st.asLiteral</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/72cffe6e537202f92e6fd91cca359f49b2533a36">#72cffe6</a></li>
+</ul>
+<p><strong>Changes:</strong></p>
+<ul>
+<li>Inverted <code>st.object</code>/<code>st.fastObject</code> generics to let you specify the output type with a generic. <a href="https://github.com/Ben-Brady/structo-ts/commit/e66acfd9a94438a59e6c4f3edd2a2799b1d771f1">#e66acfd</a></li>
+<li>Improved error messages to <code>st.write</code> for when <code>size</code>/<code>estimateSize</code> return <code>NaN</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/f358d6c8c00d79c975c7e38afa906c65403e00ed">#f358d6c</a></li>
+</ul>
+<hr>
+<h2 id="152" class="tsd-anchor-link">1.5.2<a href="#152" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>Included source definition <a href="https://github.com/Ben-Brady/structo-ts/commit/6ae5d1152bbc87eec293626cb2d33f6869b03b70">#6ae5d11</a></li>
+</ul>
+<hr>
+<h2 id="151" class="tsd-anchor-link">1.5.1<a href="#151" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li>Added <code>NoInfer</code> to <code>st.write</code>'s <code>value</code> parameter to fixed backwards inferance with literal types. <a href="https://github.com/Ben-Brady/structo-ts/commit/02352cd32a13564bbafa2c65e12cf41b111ea36d">#02352cd</a></li>
+</ul>
+<hr>
+<h2 id="150" class="tsd-anchor-link">1.5.0<a href="#150" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><strong>Core Changes:</strong></p>
+<ul>
+<li>Added Documentation.</li>
+<li>Removed <code>st.Serializer</code> having Input and Output, simplified to one type. <a href="https://github.com/Ben-Brady/structo-ts/commit/c900c2922265e0523a9a118d9e1455cc0fe529aa">#c900c29</a></li>
+<li>Removed <code>st.pipe</code> and related pipelines, they are now represented as views. <a href="https://github.com/Ben-Brady/structo-ts/commit/6daf3a71c0404aec84d905cde83762af3b7af189">#6daf3a7</a>
+<ul>
+<li>Previously: <code>st.pipe(st.fixedBytes(6), st.toHex())</code></li>
+<li>Now: <code>st.asHex(st.fixedBytes(6))</code></li>
+</ul>
+</li>
+<li>added <code>st.writeInto</code>.</li>
+<li>added <code>st.estimateSize</code> to improve pre-allocation performance. <a href="https://github.com/Ben-Brady/structo-ts/commit/262f36af1b1dc47323843dbdfe273fc64fecdafa">#262f36a</a></li>
+<li>Moved from <code>import * as st from</code> to <code>import {st} from</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/36298b837f877b8c3d6248b67279faed302f11aa">#36298b8</a>
+<ul>
+<li>This done by just doing <code>export * as st</code> internally</li>
+</ul>
+</li>
+</ul>
+<p><strong>Misc Changes:</strong></p>
+<ul>
+<li>Added <code>st.Infer</code>.</li>
+<li>Improved performance of <code>st.string</code> to reduce memory usage.</li>
+<li>General Performance improvements and tweaking to core <code>st.write</code>/<code>st.read</code>.</li>
+<li>Renamed bytes types:
+<ul>
+<li><code>st.bytes</code> -&gt; <code>st.fixedBytes</code></li>
+<li><code>st.sizedBytes</code> -&gt; <code>st.bytes</code></li>
+</ul>
+</li>
+<li>Converted pipelines to views:
+<ul>
+<li><code>st.toAscii</code> -&gt; <code>st.asAscii</code></li>
+<li><code>st.toBase64</code> -&gt; <code>st.asBase64</code></li>
+<li><code>st.toHex</code> -&gt; <code>st.asHex</code></li>
+<li><code>st.toBytes</code> -&gt; <code>st.asBytes</code></li>
+<li><code>st.toTypedArray</code> -&gt; <code>st.asTypedArray</code></li>
+</ul>
+</li>
+<li>Fixed error case in <code>st.fastObject</code> for keys non-ident keys. <a href="https://github.com/Ben-Brady/structo-ts/commit/4be860b0b02d569356fb4354cb1a2fc9fae1e2c9">#4be860b</a></li>
+</ul>
+<p><strong>Internal Changes:</strong></p>
+<ul>
+<li>Improved test speed for large tests</li>
+<li>Moved from &quot;bun test&quot; to &quot;vitest&quot;</li>
+</ul>
+<hr>
+</div></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -209,7 +255,10 @@ such as RIFF, try not to use this for purpose made formats.</p>
 <li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
 <li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
 <li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
-<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#160"><span>1.6.0</span></a><a href="#152"><span>1.5.2</span></a><a href="#151"><span>1.5.1</span></a><a href="#150"><span>1.5.0</span></a></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="../modules.html">@nnilky/structo - v1.5.2</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
