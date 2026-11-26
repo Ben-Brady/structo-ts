@@ -1,4 +1,4 @@
-import { st } from "../../../index.js";
+import { st } from "../../../index.ts";
 
 /**
  * 64bit unsigned interger, read into a bigints

@@ -1,4 +1,4 @@
-import { st } from "../../../index.js";
+import { st } from "../../../index.ts";
 
 /**
  * 8 bit unsigned integer
