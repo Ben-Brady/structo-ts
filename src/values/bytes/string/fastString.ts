@@ -1,25 +1,12 @@
 import { st } from "../../../index.ts";
 
-/**
- * `st.fastString` works similarly to `st.string`, but uses the `encodeInto` api requireing a
- * fixed size length.
- *
- * Note: The length stored is the byte length, not string length
- *
- * ---
- * ```ts
- * const User = st.fastObject({
- *     username: st.fastString(st.u32())
- * })
- * ```
- *
- * @group String / Bytes
- */
 export function fastString(length: st.Serializer<number>): st.Serializer<string> {
     const encoder = new TextEncoder();
     const decoder = new TextDecoder();
 
-    if (length.size === undefined) throw new Error("Must have a fixed length size");
+    if (length.size === undefined) {
+        throw new Error("Must have a fixed length size");
+    }
 
     return {
         estimateSize: (value) => value.length + st.estimateSize(length, value.length),
@@ -35,10 +22,11 @@ export function fastString(length: st.Serializer<number>): st.Serializer<string>
 
             // try again with 2 bytes per character
             if (read < value.length) {
-                // TODO: use read to know exactly how much extra space to allocate instead of assuming value.length * 2
-                ctx.reserve(length.size! + value.length * 2);
-                let target = new Uint8Array(ctx.buffer, stringOffset, value.length * 2);
-                written = encoder.encodeInto(value, target).written;
+                const remainingString = value.slice(read);
+                const maxSize = written + remainingString.length * 2;
+                ctx.reserve(length.size! + maxSize);
+                let target = new Uint8Array(ctx.buffer, stringOffset, maxSize);
+                written = encoder.encodeInto(remainingString, target).written;
             }
 
             length.write(ctx, written);
