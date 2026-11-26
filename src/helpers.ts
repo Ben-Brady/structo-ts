@@ -1,7 +1,3 @@
-/**
- * A group of serializer helper functions
- * These are shared functions to help reduce bundle size
- */
 
 /**
  * Throws an error with an appropriate error message if less than zero.
