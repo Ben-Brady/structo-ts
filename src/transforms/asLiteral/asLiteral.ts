@@ -33,5 +33,8 @@ export function asLiteral<TType, const TLiteral extends TType>(
     });
 }
 
-/**@deprecated renamed to `st.asLiteral` */
+/**
+ * @deprecated renamed to `st.asLiteral`
+ * @hidden
+*/
 export const literal = asLiteral;
