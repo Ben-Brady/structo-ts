@@ -1,0 +1,298 @@
+{
+    "layout": [
+        {
+            "name": null,
+            "types": []
+        },
+        {
+            "name": "1 Entity Writing",
+            "types": [
+                "g"
+            ]
+        },
+        {
+            "name": "1 Entity Writing",
+            "types": [
+                "s",
+                "g"
+            ]
+        },
+        {
+            "name": "1 Entity Writing",
+            "types": [
+                "x",
+                "s",
+                "g"
+            ]
+        },
+        {
+            "name": "1 Entity Writing",
+            "types": [
+                "s",
+                "g"
+            ]
+        },
+        {
+            "name": "1 Entity Writing",
+            "types": [
+                "g"
+            ]
+        },
+        {
+            "name": null,
+            "types": []
+        }
+    ],
+    "benchmarks": [
+        {
+            "kind": "static",
+            "args": {},
+            "alias": "handwritten",
+            "group": 3,
+            "baseline": false,
+            "runs": [
+                {
+                    "stats": {
+                        "kind": "fn",
+                        "debug": "async function anonymous($fn,$gc,$now,$heap,$params,$counters\n) {\n\n    \n    \n\n    let _ = 0; let t = 0;\n    let samples = new Array(2 ** 20);\n    const heap = { _: 0, total: 0, min: Infinity, max: -Infinity };\n    \n\n    \n\n    $gc();\n\n    for (; _ < 1000000000; _++) {\n      if (_ >= 12 && t >= 706200000) break;\n\n      \n\n      \n\n      \n      const h0 = $heap();\n       const t0 = $now();\n\n      \n        for (let o = 0; o < 1024; o++) {\n          \n\n          $fn();\n$fn();\n$fn();\n$fn();\n        }\n      \n\n      const t1 = $now();\n      \n\n      \n        heap: {\n          const t0 = $now();\n          const h1 = ($heap() - h0) / 4096; t += $now() - t0;\n\n          if (0 <= h1) {\n            heap._++;\n            heap.total += h1;\n            heap.min = Math.min(h1, heap.min);\n            heap.max = Math.max(h1, heap.max);\n          }\n        }\n      \n\n      ;\n\n      const diff = t1 - t0;\n      t += t1 - t0;\n      samples[_] = diff / 4096;\n    }\n\n    samples.length = _;\n    samples.sort((a, b) => a - b);\n    if (samples.length > 12) samples = samples.slice(2, -2);\n\n    return {\n      samples,\n      min: samples[0],\n      max: samples[samples.length - 1],\n      p25: samples[(.25 * (samples.length - 1)) | 0],\n      p50: samples[(.50 * (samples.length - 1)) | 0],\n      p75: samples[(.75 * (samples.length - 1)) | 0],\n      p99: samples[(.99 * (samples.length - 1)) | 0],\n      p999: samples[(.999 * (samples.length - 1)) | 0],\n      avg: samples.reduce((a, v) => a + v, 0) / samples.length,\n      ticks: samples.length * 4096,\n      heap: { ...heap, avg: heap.total / heap._ },\n      \n      \n    };\n\n    \n  \n}",
+                        "samples": null,
+                        "min": 190.52392578125,
+                        "max": 4780.791748046875,
+                        "p25": 227.634033203125,
+                        "p50": 275.552001953125,
+                        "p75": 331.001708984375,
+                        "p99": 4028.78662109375,
+                        "p999": 4630.438720703125,
+                        "avg": 336.18003871077195,
+                        "ticks": 1933312,
+                        "heap": {
+                            "_": 462,
+                            "total": 40384,
+                            "min": 0,
+                            "max": 768,
+                            "avg": 87.41125541125541
+                        }
+                    },
+                    "args": {},
+                    "name": "handwritten"
+                }
+            ],
+            "style": {
+                "highlight": false,
+                "compact": true
+            }
+        },
+        {
+            "kind": "static",
+            "args": {},
+            "alias": "structo",
+            "group": 3,
+            "baseline": true,
+            "runs": [
+                {
+                    "stats": {
+                        "kind": "fn",
+                        "debug": "async function anonymous($fn,$gc,$now,$heap,$params,$counters\n) {\n\n    \n    \n\n    let _ = 0; let t = 0;\n    let samples = new Array(2 ** 20);\n    const heap = { _: 0, total: 0, min: Infinity, max: -Infinity };\n    \n\n    \n\n    $gc();\n\n    for (; _ < 1000000000; _++) {\n      if (_ >= 12 && t >= 706200000) break;\n\n      \n\n      \n\n      \n      const h0 = $heap();\n       const t0 = $now();\n\n      \n        for (let o = 0; o < 1024; o++) {\n          \n\n          $fn();\n$fn();\n$fn();\n$fn();\n        }\n      \n\n      const t1 = $now();\n      \n\n      \n        heap: {\n          const t0 = $now();\n          const h1 = ($heap() - h0) / 4096; t += $now() - t0;\n\n          if (0 <= h1) {\n            heap._++;\n            heap.total += h1;\n            heap.min = Math.min(h1, heap.min);\n            heap.max = Math.max(h1, heap.max);\n          }\n        }\n      \n\n      ;\n\n      const diff = t1 - t0;\n      t += t1 - t0;\n      samples[_] = diff / 4096;\n    }\n\n    samples.length = _;\n    samples.sort((a, b) => a - b);\n    if (samples.length > 12) samples = samples.slice(2, -2);\n\n    return {\n      samples,\n      min: samples[0],\n      max: samples[samples.length - 1],\n      p25: samples[(.25 * (samples.length - 1)) | 0],\n      p50: samples[(.50 * (samples.length - 1)) | 0],\n      p75: samples[(.75 * (samples.length - 1)) | 0],\n      p99: samples[(.99 * (samples.length - 1)) | 0],\n      p999: samples[(.999 * (samples.length - 1)) | 0],\n      avg: samples.reduce((a, v) => a + v, 0) / samples.length,\n      ticks: samples.length * 4096,\n      heap: { ...heap, avg: heap.total / heap._ },\n      \n      \n    };\n\n    \n  \n}",
+                        "samples": null,
+                        "min": 573.580322265625,
+                        "max": 3534.68701171875,
+                        "p25": 602.249755859375,
+                        "p50": 644.524658203125,
+                        "p75": 836.2919921875,
+                        "p99": 2849.776611328125,
+                        "p999": 3071.48046875,
+                        "avg": 787.816100773553,
+                        "ticks": 831488,
+                        "heap": {
+                            "_": 200,
+                            "total": 16105,
+                            "min": 0,
+                            "max": 1184,
+                            "avg": 80.525
+                        }
+                    },
+                    "args": {},
+                    "name": "structo"
+                }
+            ],
+            "style": {
+                "highlight": false,
+                "compact": true
+            }
+        },
+        {
+            "kind": "static",
+            "args": {},
+            "alias": "protobuf",
+            "group": 3,
+            "baseline": false,
+            "runs": [
+                {
+                    "stats": {
+                        "kind": "fn",
+                        "debug": "async function anonymous($fn,$gc,$now,$heap,$params,$counters\n) {\n\n    \n    \n\n    let _ = 0; let t = 0;\n    let samples = new Array(2 ** 20);\n    const heap = { _: 0, total: 0, min: Infinity, max: -Infinity };\n    \n\n    \n\n    $gc();\n\n    for (; _ < 1000000000; _++) {\n      if (_ >= 12 && t >= 706200000) break;\n\n      \n\n      \n\n      \n      const h0 = $heap();\n       const t0 = $now();\n\n      \n        for (let o = 0; o < 1024; o++) {\n          \n\n          $fn();\n$fn();\n$fn();\n$fn();\n        }\n      \n\n      const t1 = $now();\n      \n\n      \n        heap: {\n          const t0 = $now();\n          const h1 = ($heap() - h0) / 4096; t += $now() - t0;\n\n          if (0 <= h1) {\n            heap._++;\n            heap.total += h1;\n            heap.min = Math.min(h1, heap.min);\n            heap.max = Math.max(h1, heap.max);\n          }\n        }\n      \n\n      ;\n\n      const diff = t1 - t0;\n      t += t1 - t0;\n      samples[_] = diff / 4096;\n    }\n\n    samples.length = _;\n    samples.sort((a, b) => a - b);\n    if (samples.length > 12) samples = samples.slice(2, -2);\n\n    return {\n      samples,\n      min: samples[0],\n      max: samples[samples.length - 1],\n      p25: samples[(.25 * (samples.length - 1)) | 0],\n      p50: samples[(.50 * (samples.length - 1)) | 0],\n      p75: samples[(.75 * (samples.length - 1)) | 0],\n      p99: samples[(.99 * (samples.length - 1)) | 0],\n      p999: samples[(.999 * (samples.length - 1)) | 0],\n      avg: samples.reduce((a, v) => a + v, 0) / samples.length,\n      ticks: samples.length * 4096,\n      heap: { ...heap, avg: heap.total / heap._ },\n      \n      \n    };\n\n    \n  \n}",
+                        "samples": null,
+                        "min": 594.55029296875,
+                        "max": 2643.447509765625,
+                        "p25": 612.579345703125,
+                        "p50": 636.490478515625,
+                        "p75": 751.981201171875,
+                        "p99": 2551.86767578125,
+                        "p999": 2556.219482421875,
+                        "avg": 758.0310478742732,
+                        "ticks": 880640,
+                        "heap": {
+                            "_": 213,
+                            "total": 15888,
+                            "min": 0,
+                            "max": 1152,
+                            "avg": 74.59154929577464
+                        }
+                    },
+                    "args": {},
+                    "name": "protobuf"
+                }
+            ],
+            "style": {
+                "highlight": false,
+                "compact": true
+            }
+        },
+        {
+            "kind": "static",
+            "args": {},
+            "alias": "msgpack",
+            "group": 3,
+            "baseline": false,
+            "runs": [
+                {
+                    "stats": {
+                        "kind": "fn",
+                        "debug": "async function anonymous($fn,$gc,$now,$heap,$params,$counters\n) {\n\n    \n    \n\n    let _ = 0; let t = 0;\n    let samples = new Array(2 ** 20);\n    const heap = { _: 0, total: 0, min: Infinity, max: -Infinity };\n    \n\n    \n\n    $gc();\n\n    for (; _ < 1000000000; _++) {\n      if (_ >= 12 && t >= 706200000) break;\n\n      \n\n      \n\n      \n      const h0 = $heap();\n       const t0 = $now();\n\n      \n        for (let o = 0; o < 1024; o++) {\n          \n\n          $fn();\n$fn();\n$fn();\n$fn();\n        }\n      \n\n      const t1 = $now();\n      \n\n      \n        heap: {\n          const t0 = $now();\n          const h1 = ($heap() - h0) / 4096; t += $now() - t0;\n\n          if (0 <= h1) {\n            heap._++;\n            heap.total += h1;\n            heap.min = Math.min(h1, heap.min);\n            heap.max = Math.max(h1, heap.max);\n          }\n        }\n      \n\n      ;\n\n      const diff = t1 - t0;\n      t += t1 - t0;\n      samples[_] = diff / 4096;\n    }\n\n    samples.length = _;\n    samples.sort((a, b) => a - b);\n    if (samples.length > 12) samples = samples.slice(2, -2);\n\n    return {\n      samples,\n      min: samples[0],\n      max: samples[samples.length - 1],\n      p25: samples[(.25 * (samples.length - 1)) | 0],\n      p50: samples[(.50 * (samples.length - 1)) | 0],\n      p75: samples[(.75 * (samples.length - 1)) | 0],\n      p99: samples[(.99 * (samples.length - 1)) | 0],\n      p999: samples[(.999 * (samples.length - 1)) | 0],\n      avg: samples.reduce((a, v) => a + v, 0) / samples.length,\n      ticks: samples.length * 4096,\n      heap: { ...heap, avg: heap.total / heap._ },\n      \n      \n    };\n\n    \n  \n}",
+                        "samples": null,
+                        "min": 774.242431640625,
+                        "max": 1365.851806640625,
+                        "p25": 806.3310546875,
+                        "p50": 848.510498046875,
+                        "p75": 879.690673828125,
+                        "p99": 1209.54443359375,
+                        "p999": 1288.379638671875,
+                        "avg": 862.3632497885792,
+                        "ticks": 794624,
+                        "heap": {
+                            "_": 193,
+                            "total": 26197,
+                            "min": 0,
+                            "max": 512,
+                            "avg": 135.7357512953368
+                        }
+                    },
+                    "args": {},
+                    "name": "msgpack"
+                }
+            ],
+            "style": {
+                "highlight": false,
+                "compact": true
+            }
+        },
+        {
+            "kind": "static",
+            "args": {},
+            "alias": "bson",
+            "group": 3,
+            "baseline": false,
+            "runs": [
+                {
+                    "stats": {
+                        "kind": "fn",
+                        "debug": "async function anonymous($fn,$gc,$now,$heap,$params,$counters\n) {\n\n    \n    \n\n    let _ = 0; let t = 0;\n    let samples = new Array(2 ** 20);\n    const heap = { _: 0, total: 0, min: Infinity, max: -Infinity };\n    \n\n    \n\n    $gc();\n\n    for (; _ < 1000000000; _++) {\n      if (_ >= 12 && t >= 706200000) break;\n\n      \n\n      \n\n      \n      const h0 = $heap();\n       const t0 = $now();\n\n      \n        for (let o = 0; o < 1024; o++) {\n          \n\n          $fn();\n$fn();\n$fn();\n$fn();\n        }\n      \n\n      const t1 = $now();\n      \n\n      \n        heap: {\n          const t0 = $now();\n          const h1 = ($heap() - h0) / 4096; t += $now() - t0;\n\n          if (0 <= h1) {\n            heap._++;\n            heap.total += h1;\n            heap.min = Math.min(h1, heap.min);\n            heap.max = Math.max(h1, heap.max);\n          }\n        }\n      \n\n      ;\n\n      const diff = t1 - t0;\n      t += t1 - t0;\n      samples[_] = diff / 4096;\n    }\n\n    samples.length = _;\n    samples.sort((a, b) => a - b);\n    if (samples.length > 12) samples = samples.slice(2, -2);\n\n    return {\n      samples,\n      min: samples[0],\n      max: samples[samples.length - 1],\n      p25: samples[(.25 * (samples.length - 1)) | 0],\n      p50: samples[(.50 * (samples.length - 1)) | 0],\n      p75: samples[(.75 * (samples.length - 1)) | 0],\n      p99: samples[(.99 * (samples.length - 1)) | 0],\n      p999: samples[(.999 * (samples.length - 1)) | 0],\n      avg: samples.reduce((a, v) => a + v, 0) / samples.length,\n      ticks: samples.length * 4096,\n      heap: { ...heap, avg: heap.total / heap._ },\n      \n      \n    };\n\n    \n  \n}",
+                        "samples": null,
+                        "min": 2196.261474609375,
+                        "max": 3168.1533203125,
+                        "p25": 2232.152099609375,
+                        "p50": 2256.30224609375,
+                        "p75": 2327.15087890625,
+                        "p99": 2947.0947265625,
+                        "p999": 2947.0947265625,
+                        "avg": 2334.326716768569,
+                        "ticks": 282624,
+                        "heap": {
+                            "_": 68,
+                            "total": 12992,
+                            "min": 0,
+                            "max": 2144,
+                            "avg": 191.05882352941177
+                        }
+                    },
+                    "args": {},
+                    "name": "bson"
+                }
+            ],
+            "style": {
+                "highlight": false,
+                "compact": true
+            }
+        }
+    ],
+    "context": {
+        "now": 1795635418583,
+        "arch": "x64-linux",
+        "version": "1.4.4",
+        "runtime": "bun",
+        "cpu": {
+            "name": "AMD Ryzen 5 3600 6-Core Processor",
+            "freq": 3.473091102357791
+        },
+        "noop": {
+            "fn": {
+                "kind": "fn",
+                "debug": "async function anonymous($fn,$gc,$now,$heap,$params,$counters\n) {\n\n    \n    \n\n    let _ = 0; let t = 0;\n    let samples = new Array(2 ** 20);\n    \n    \n\n    \n\n    $gc();\n\n    for (; _ < 1000000000; _++) {\n      if (_ >= 12 && t >= 642000000) break;\n\n      \n\n      \n\n      \n      \n       const t0 = $now();\n\n      \n        for (let o = 0; o < 1024; o++) {\n          \n\n          $fn();\n$fn();\n$fn();\n$fn();\n        }\n      \n\n      const t1 = $now();\n      \n\n      \n\n      ;\n\n      const diff = t1 - t0;\n      t += t1 - t0;\n      samples[_] = diff / 4096;\n    }\n\n    samples.length = _;\n    samples.sort((a, b) => a - b);\n    if (samples.length > 12) samples = samples.slice(2, -2);\n\n    return {\n      samples,\n      min: samples[0],\n      max: samples[samples.length - 1],\n      p25: samples[(.25 * (samples.length - 1)) | 0],\n      p50: samples[(.50 * (samples.length - 1)) | 0],\n      p75: samples[(.75 * (samples.length - 1)) | 0],\n      p99: samples[(.99 * (samples.length - 1)) | 0],\n      p999: samples[(.999 * (samples.length - 1)) | 0],\n      avg: samples.reduce((a, v) => a + v, 0) / samples.length,\n      ticks: samples.length * 4096,\n      \n      \n      \n    };\n\n    \n  \n}",
+                "samples": null,
+                "min": 0.047119140625,
+                "max": 60.1064453125,
+                "p25": 0.07080078125,
+                "p50": 0.07080078125,
+                "p75": 0.09423828125,
+                "p99": 0.1650390625,
+                "p999": 0.778076171875,
+                "avg": 0.09114125675516302,
+                "ticks": 7034003456
+            },
+            "iter": {
+                "samples": null,
+                "kind": "iter",
+                "debug": "\n      let _ = 0; let t = 0;\n\n      $gc();\n\n      for (; _ < 1000000000; _++) {\n        if (_ >= 12 && t >= 642000000) break;\n\n        \n\n        const t0 = $now();\n        \n        \n          for (let o = 0; o < 1024; o++) {\n            yield void 0; yield void 0; yield void 0; yield void 0;\n          }\n        \n\n        const t1 = $now();\n        const diff = t1 - t0;\n\n        $samples[_] = diff / 4096;\n        t += diff ;\n      }\n\n      $samples.length = _;\n    ",
+                "min": 7.197265625,
+                "max": 65.8359375,
+                "p25": 7.292724609375,
+                "p50": 7.31689453125,
+                "p75": 7.412353515625,
+                "p99": 15.542236328125,
+                "p999": 29.48291015625,
+                "avg": 8.171695247831039,
+                "ticks": 78430208
+            },
+            "fn_gc": {
+                "kind": "fn",
+                "debug": "async function anonymous($fn,$gc,$now,$heap,$params,$counters\n) {\n\n    \n    \n\n    let _ = 0; let t = 0;\n    let samples = new Array(2 ** 20);\n    \n    const gc = { total: 0, min: Infinity, max: -Infinity };\n\n    \n\n    $gc();\n\n    for (; _ < 1000000000; _++) {\n      if (_ >= 12 && t >= 1284000000) break;\n\n      \n\n      \n        igc: {\n          const t0 = $now();\n          $gc(); t += $now() - t0;\n        }\n      \n\n      \n      \n       const t0 = $now();\n\n      \n        for (let o = 0; o < 1024; o++) {\n          \n\n          $fn();\n$fn();\n$fn();\n$fn();\n        }\n      \n\n      const t1 = $now();\n      \n\n      \n\n      \n        igc: {\n          const t0 = $now();\n          $gc(); const t1 = $now() - t0;\n\n          t += t1;\n          gc.total += t1;\n          gc.min = Math.min(t1, gc.min);\n          gc.max = Math.max(t1, gc.max);\n        }\n      ;\n\n      const diff = t1 - t0;\n      t += t1 - t0;\n      samples[_] = diff / 4096;\n    }\n\n    samples.length = _;\n    samples.sort((a, b) => a - b);\n    if (samples.length > 12) samples = samples.slice(2, -2);\n\n    return {\n      samples,\n      min: samples[0],\n      max: samples[samples.length - 1],\n      p25: samples[(.25 * (samples.length - 1)) | 0],\n      p50: samples[(.50 * (samples.length - 1)) | 0],\n      p75: samples[(.75 * (samples.length - 1)) | 0],\n      p99: samples[(.99 * (samples.length - 1)) | 0],\n      p999: samples[(.999 * (samples.length - 1)) | 0],\n      avg: samples.reduce((a, v) => a + v, 0) / samples.length,\n      ticks: samples.length * 4096,\n      \n      gc: { ...gc, avg: gc.total / _ },\n      \n    };\n\n    \n  \n}",
+                "samples": null,
+                "min": 0.381591796875,
+                "max": 11.554443359375,
+                "p25": 0.405517578125,
+                "p50": 0.447998046875,
+                "p75": 0.542236328125,
+                "p99": 8.2294921875,
+                "p999": 8.2294921875,
+                "avg": 1.5569206686580883,
+                "ticks": 278528,
+                "gc": {
+                    "total": 645616968,
+                    "min": 7443466,
+                    "max": 11245848,
+                    "avg": 8966902.333333334
+                }
+            }
+        }
+    }
+}

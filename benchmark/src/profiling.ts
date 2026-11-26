@@ -1,4 +1,6 @@
-import * as entity from "./entity.ts";
+import { generateEntityData } from "./comparison/entity/data.ts";
+import * as entity from "./comparison/entity/handwritten.ts";
+import { entityStructoEncode } from "./comparison/entity/structo.ts";
 import * as user from "./user.ts";
 
 const EST_SECONDS = 5;
@@ -18,10 +20,10 @@ function testUsingSmallData() {
         }
     });
 
-    const entities = entity.generateEntityData(10);
+    const entities = generateEntityData(10);
     measure(`Writing ${entities.length} entities`, function smallEntities() {
         for (let i = 0; i < 600_000 * EST_SECONDS; i++) {
-            entity.serializeUsingLibrary(entities);
+            entityStructoEncode(entities);
         }
     });
 }

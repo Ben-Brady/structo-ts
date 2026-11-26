@@ -1,0 +1,19 @@
+
+
+struct Entity {
+    id: uint;
+    type: ushort;
+    health: ushort;
+    position_x: double;
+    position_y: double;
+    position_z: double;
+    rotation_x: float;
+    rotation_y: float;
+    rotation_z: float;
+    rotation_w: float;
+}
+
+table EntityList {
+    entities: [Entity];
+}
+

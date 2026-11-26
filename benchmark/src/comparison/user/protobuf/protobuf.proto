@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package awesomepackage;
+
+message User {
+    required string id = 1;
+    required string name = 2;
+    required double createdAt = 3;
+}
+
+message UserList {
+    repeated User users = 1;
+}

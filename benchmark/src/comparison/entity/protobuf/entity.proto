@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package awesomepackage;
+
+message Quaternion {
+    required float w = 1;
+    required float x = 2;
+    required float y = 3;
+    required float z = 4;
+}
+
+message Vec3 {
+    required double x = 1;
+    required double y = 2;
+    required double z = 3;
+}
+
+message Entity {
+    required int32 id = 1;
+    required int32 type = 2;
+    required int32 health = 3;
+    required Vec3 position = 4;
+    required Quaternion rotation = 5;
+}
+
+message EntityList {
+    required repeated Entity entities = 1;
+}

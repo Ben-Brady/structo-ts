@@ -3,7 +3,7 @@
         "declaration": true,
         "target": "esnext",
         "outDir": "dist",
-        "rootDir": "src",
+        "rootDir": ".",
         "useDefineForClassFields": true,
         "rewriteRelativeImportExtensions": true,
         "module": "nodenext",
@@ -15,6 +15,7 @@
         "verbatimModuleSyntax": true,
         "moduleDetection": "force",
         "removeComments": false,
+        "allowJs": true,
         "declarationMap": true,
 
         /* Linting */
@@ -26,5 +27,5 @@
         "noUncheckedSideEffectImports": true,
         "types": ["bun", "node"]
     },
-    "include": ["./**/*.ts"]
+    "include": ["./**/*.ts", "src/comparison/entity/flatbuf/user.fbs"]
 }
