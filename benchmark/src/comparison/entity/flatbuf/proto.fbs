@@ -1,16 +1,22 @@
+struct Vec3 {
+    x: double;
+    y: double;
+    z: double;
+}
 
+struct Quaternion {
+    x: float;
+    y: float;
+    z: float;
+    w: float;
+}
 
 struct Entity {
     id: uint;
     type: ushort;
     health: ushort;
-    position_x: double;
-    position_y: double;
-    position_z: double;
-    rotation_x: float;
-    rotation_y: float;
-    rotation_z: float;
-    rotation_w: float;
+    position: Vec3;
+    rotation: Quaternion;
 }
 
 table EntityList {

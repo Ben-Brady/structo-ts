@@ -8,32 +8,17 @@ import { entityProtobuf } from "./protobuf/protobuf.ts";
 import { entityFlatbuffer } from "./flatbuf/flatbuf.ts";
 
 export function createEntityBenchmarks(config: BenchmarkConfig) {
-    const implementations = [
+    const impls = [
         entityHandwritten,
         entityStructo,
-        entityProtobuf,
         entityFlatbuffer,
+        entityProtobuf,
         entityMsgpack,
         entityBson,
     ];
-    createBenchmark({
-        name: "entity/1",
-        dataset: generateData(1),
-        implementations,
-        config,
-    });
-    createBenchmark({
-        name: "entity/250",
-        dataset: generateData(250),
-        implementations,
-        config,
-    });
-    createBenchmark({
-        name: "entity/25k",
-        dataset: generateData(25_000),
-        implementations,
-        config,
-    });
+    createBenchmark({ name: "entity/1", dataset: generateData(1), impls, config });
+    createBenchmark({ name: "entity/250", dataset: generateData(250), impls, config });
+    createBenchmark({ name: "entity/25k", dataset: generateData(25_000), impls, config });
 }
 
 export interface Entity {

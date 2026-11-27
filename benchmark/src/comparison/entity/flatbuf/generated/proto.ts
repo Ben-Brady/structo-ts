@@ -2,5 +2,7 @@
 
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-non-null-assertion */
 
-export { Entity } from "./entity.ts";
-export { EntityList } from "./entity-list.ts";
+export { Entity } from './entity.ts';
+export { EntityList } from './entity-list.ts';
+export { Quaternion } from './quaternion.ts';
+export { Vec3 } from './vec3.ts';

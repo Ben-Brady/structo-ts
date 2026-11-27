@@ -9,8 +9,6 @@ import { st } from "@nnilky/structo";
 
 import * as bitshift from "./bitshift.ts";
 import * as regular from "./regular.ts";
-import * as unsafe from "./unsafe.ts";
-import * as invalid from "./invalid.ts";
 
 const KB = 1024;
 const MB = KB * 1024;
@@ -26,10 +24,8 @@ function runTest(type: st.Serializer<number>) {
 
 summary(() => {
     boxplot(() => {
-        bench(`invalid`, () => runTest(invalid.u16("little")));
-        bench(`unsafe`, () => runTest(unsafe.u16("little")));
-        bench(`regular`, () => runTest(regular.u16("little"))).baseline(true);
-        bench(`bitshift`, () => runTest(bitshift.u16_le));
+        bench(`regular`, () => runTest(regular.u32("little"))).baseline(true);
+        bench(`bitshift`, () => runTest(bitshift.u32_le));
     });
 });
 run();

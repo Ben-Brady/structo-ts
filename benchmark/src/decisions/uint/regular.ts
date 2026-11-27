@@ -1,21 +1,17 @@
 import { st } from "@nnilky/structo";
 
-export function u16(endian: "little" | "big" = "little"): st.Serializer<number> {
+export function u32(endian: "little" | "big" = "little"): st.Serializer<number> {
     const littleEndian = endian === "little";
     return {
-        size: 2,
+        size: 4,
         write: (ctx, value) => {
-            if (!Number.isInteger(value)) {
-                throw new Error(`${value} is not an integer`);
-            }
-
-            ctx.reserve(2);
-            ctx.view.setUint16(ctx.offset, value, littleEndian);
-            ctx.offset += 2;
+            ctx.reserve(4);
+            ctx.view.setUint32(ctx.offset, value, littleEndian);
+            ctx.offset += 4;
         },
         read: (ctx) => {
-            const value = ctx.view.getUint16(ctx.offset, littleEndian);
-            ctx.offset += 2;
+            const value = ctx.view.getUint32(ctx.offset, littleEndian);
+            ctx.offset += 4;
             return value;
         },
     };

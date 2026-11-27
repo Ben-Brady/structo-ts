@@ -25,6 +25,7 @@ export async function generateBenchmarkChart(callback: () => void) {
     const runs = data.benchmarks.flatMap((v) => v.runs);
     const buffer = await createChart(name, runs);
     const filename = `graphs/${name}.png`;
+    console.log(`Generating graph for ${name}`)
     await fs.mkdir(path.dirname(filename), { recursive: true });
     await fs.writeFile(filename, buffer);
 }
@@ -46,19 +47,19 @@ export interface BenchmarkConfig {
 export function createBenchmark<T>(options: {
     name: string;
     dataset: T;
-    implementations: EncoderImplementation<T>[];
+    impls: EncoderImplementation<T>[];
     config?: BenchmarkConfig;
 }) {
-    const { name, dataset, implementations, config } = options;
+    const { name, dataset, impls, config } = options;
     const { compact = false } = config ?? {};
 
-    for (const { encode, decode } of implementations) {
+    for (const { encode, decode } of impls) {
         const firstVersion = encode(dataset);
         const secondVersion = encode(decode(firstVersion));
         if (!bytesEqual(firstVersion, secondVersion)) {
-            // console.log(decode(firstVersion)[0]);
-            // console.log(decode(secondVersion)[0]);
-            // throw new Error(`Did not match for benchmark "${name}"`);
+            console.log(decode(firstVersion)[0]);
+            console.log(decode(secondVersion)[0]);
+            throw new Error(`Did not match for benchmark "${name}"`);
         }
     }
 
@@ -66,7 +67,7 @@ export function createBenchmark<T>(options: {
         group(`writing/${name}`, () => {
             summary(() => {
                 boxplot(() => {
-                    for (const implementation of implementations) {
+                    for (const implementation of impls) {
                         const { encode } = implementation;
                         const baseline = implementation.baseline === true;
                         bench(`${implementation.name}`, () => encode(dataset))
@@ -82,7 +83,7 @@ export function createBenchmark<T>(options: {
         group(`reading/${name}`, () => {
             summary(() => {
                 boxplot(() => {
-                    for (const implementation of implementations) {
+                    for (const implementation of impls) {
                         const { encode, decode } = implementation;
                         const data = encode(dataset);
                         const baseline = implementation.baseline === true;

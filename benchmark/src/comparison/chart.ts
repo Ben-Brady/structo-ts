@@ -31,7 +31,7 @@ export async function createChart(name: string, runs: MitiatiaRun[]) {
         bson: "bson",
     };
 
-    runs = runs.toReversed();
+    runs = runs.toSorted((a, b) => a.stats.avg - b.stats.avg);
     const names = runs.map((v) => v.name);
     const labels = names.map((v) => renames[v] ?? v);
     const lookup: Record<string, string> = {

@@ -7,10 +7,10 @@ import { userMsgpack } from "./msgpack.ts";
 import { userProtobuf } from "./protobuf/protobuf.ts";
 
 export function createUserBenchmarks(config: BenchmarkConfig) {
-    const implementations = [userHandwritten, userStructo, userProtobuf, userMsgpack, userBson];
-    createBenchmark({ name: "user/1", dataset: generateData(1), implementations, config });
-    createBenchmark({ name: "user/250", dataset: generateData(250), implementations, config });
-    createBenchmark({ name: "user/25k", dataset: generateData(25_000), implementations, config });
+    const impls = [userHandwritten, userStructo, userProtobuf, userMsgpack, userBson];
+    createBenchmark({ name: "user/1", dataset: generateData(1), impls, config });
+    createBenchmark({ name: "user/250", dataset: generateData(250), impls, config });
+    createBenchmark({ name: "user/25k", dataset: generateData(25_000), impls, config });
 }
 
 export type User = {

@@ -3,13 +3,14 @@ import type { Entity as EntityType } from "../index.ts";
 import { Entity, EntityList } from "./generated/proto.ts";
 import flatbuffers from "flatbuffers";
 
+let builder = new flatbuffers.Builder(1024);
 export const entityFlatbuffer: EncoderImplementation<EntityType[]> = {
     name: "FlatBuffers",
     encode(value) {
-        let builder = new flatbuffers.Builder(1024);
-
+        builder.clear();
         EntityList.startEntitiesVector(builder, value.length);
-        for (const entity of value) {
+        for (let i = value.length - 1; i >= 0; i--) {
+            const entity = value[i];
             Entity.createEntity(
                 builder,
                 entity.id,
@@ -30,31 +31,29 @@ export const entityFlatbuffer: EncoderImplementation<EntityType[]> = {
         EntityList.addEntities(builder, entities);
         let entityList = EntityList.endEntityList(builder);
         builder.finish(entityList);
-        let dataBuffer = builder.dataBuffer();
-        const output = dataBuffer.bytes().slice(dataBuffer.position());
-        return output;
+        return builder.asUint8Array();
     },
     decode(data) {
         const bb = new flatbuffers.ByteBuffer(data);
         const entitiyList = EntityList.getRootAsEntityList(bb);
-        const entities = Array.from({ length: entitiyList.entitiesLength() }, (_, i) =>
-            entitiyList.entities(i),
-        );
-        return entities.map((v) => ({
-            id: v!.id(),
-            health: v!.health(),
-            type: v!.type(),
-            position: {
-                x: v!.positionX(),
-                y: v!.positionY(),
-                z: v!.positionZ(),
-            },
-            rotation: {
-                x: v!.rotationX(),
-                y: v!.rotationY(),
-                z: v!.rotationZ(),
-                w: v!.rotationW(),
-            },
-        }));
+        return Array.from({ length: entitiyList.entitiesLength() }, (_, i) => {
+            const v = entitiyList.entities(i);
+            return {
+                id: v!.id(),
+                health: v!.health(),
+                type: v!.type(),
+                position: {
+                    x: v!.position()!.x(),
+                    y: v!.position()!.y(),
+                    z: v!.position()!.z(),
+                },
+                rotation: {
+                    x: v!.rotation()!.x(),
+                    y: v!.rotation()!.y(),
+                    z: v!.rotation()!.z(),
+                    w: v!.rotation()!.w(),
+                },
+            };
+        });
     },
 };
