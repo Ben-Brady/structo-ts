@@ -5,11 +5,9 @@
 
 import { bench, boxplot, group, run, summary } from "mitata";
 import { faker } from "@faker-js/faker";
-import { st } from "../../../src/index.ts";
+import { st } from "@nnilky/structo";
 
-//@ts-ignore
 import * as virtual from "./virtual.ts";
-//@ts-ignore
 import * as regular from "./regular.ts";
 
 type User = st.Infer<typeof User>;
