@@ -37,33 +37,9 @@ export function varintString(length: st.Serializer<number>): st.Serializer<strin
         read: (ctx) => {
             const size = length.read(ctx);
 
-            const section = new Uint8Array(ctx.buffer, ctx.offset, size);
+            const section = ctx.bytes.subarray(ctx.offset, ctx.offset + size);
             ctx.offset += size;
             return decoder.decode(section);
         },
     };
 }
-
-/*
-Implementation Note: Why not use encoder.encodeInto always?
-
-It would be nice to be able to use encoder.encodeInto for large
-values as it avoid having to make a copy of the data. But supporting
-variable width encoded lengths and UTF-16 makes this hard.
-
-enocdeInto doesn't allow you to know how much space the output will
-used before you encode it. This means you need to allocate the upper
-bound possible, which is 2 * length (since string.length represents
-the UTF-16 size). This means in most cases, your allocating more data
-than is needed before you encode the data since you need to assume it's
-all 2 byte characters.
-
-Additionally, since you need to write the data before you have the length,
-you have to know how much space to leave for length. This means you cannot
-support variable width encoded lengths, since you have no knowledge of the
-space they need to store the final length.
-
-Finally, `benchmark/string` shows that the benefits of using encodeInto vs
-the scratch buffer implementation. There is a large benefit to large strings,
-but not much benefit when working with small strings.
-*/

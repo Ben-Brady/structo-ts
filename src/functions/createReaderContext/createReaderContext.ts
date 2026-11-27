@@ -24,10 +24,9 @@ export function createReaderContext(
     offset?: number,
 ): st.ReaderContext {
     return {
-        buffer: buffer,
+        offset: offset ?? 0,
         view: new DataView(buffer),
         bytes: new Uint8Array(buffer),
-        offset: offset ?? 0,
         pushPath: () => {},
         popPath: () => {},
     };

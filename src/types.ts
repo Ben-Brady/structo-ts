@@ -20,10 +20,7 @@ export type Serializer<T> = {
 /**
  * @group Types
  */
-export interface ReaderContext<
-    TBuffer extends ArrayBuffer | SharedArrayBuffer = ArrayBuffer | SharedArrayBuffer,
-> {
-    buffer: TBuffer;
+export interface ReaderContext {
     /** The current offset into `buffer` */
     offset: number;
 
@@ -63,9 +60,7 @@ export interface ReaderContext<
 /**
  * @group Types
  */
-export interface WriterContext<
-    TBuffer extends ArrayBuffer | SharedArrayBuffer = ArrayBuffer | SharedArrayBuffer,
-> extends ReaderContext<TBuffer> {
+export interface WriterContext extends ReaderContext {
     /**
      * Ensure that there are `length` number of bytes ahead of the current offset
      *

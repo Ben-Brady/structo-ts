@@ -75,7 +75,6 @@ export function write<T>(
 
     const ctx: WriterContext<ArrayBuffer> = {
         offset: 0,
-        buffer: scratch,
         bytes: scratchBytes,
         view: scratchView,
 

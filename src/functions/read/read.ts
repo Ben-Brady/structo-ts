@@ -37,7 +37,6 @@ export function read<T>(
     const path: (string | number)[] = [];
     const ctx: ReaderContext = {
         offset,
-        buffer,
         view: new DataView(buffer),
         bytes: new Uint8Array(buffer),
         pushPath: disableErrorReporting

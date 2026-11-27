@@ -53,7 +53,6 @@ export function writeInto<T>(
 
     let ctx: WriterContext = {
         offset,
-        buffer,
         bytes: new Uint8Array(buffer),
         view: new DataView(buffer),
         pushPath: options?.disabledErrorReporting
@@ -62,11 +61,7 @@ export function writeInto<T>(
         popPath: options?.disabledErrorReporting
             ? () => {} //
             : () => path.pop(),
-        reserve(length: number) {
-            if (ctx.offset + length > ctx.buffer.byteLength) {
-                throw new Error("Attempted to allocate space when writing into an existing buffer");
-            }
-        },
+        reserve: () => {},
     };
 
     try {

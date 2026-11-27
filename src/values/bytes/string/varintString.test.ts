@@ -32,10 +32,8 @@ describe("st.varintString", () => {
     });
 
     it("supports characters past UTF-16", () => {
-        assertEncodesAndDecodes({
-            serializer: varintString(st.u32()),
-            value: "𰀇𰀇𰀇",
-        });
+        const serializer = varintString(st.u32());
+        assertEncodesAndDecodes({ serializer, value: "𰀇".repeat(20) });
     });
 
     it("errors on numbers", () => {
