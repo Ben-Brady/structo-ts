@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { st } from "../../index.ts";
 import { faker } from "@faker-js/faker";
 
-const toBytes = (buffer: ArrayBuffer) => Array.from(new Uint8Array(buffer));
+const toBytes = (bytes: Uint8Array) => Array.from(bytes);
 
 describe("st.write", () => {
     it("writes correct data", () => {
         {
-            const buffer = st.write(st.u8(), 52);
-            expect(toBytes(buffer)).toEqual([52]);
+            const bytes = st.write(st.u8(), 52);
+            expect(toBytes(bytes)).toEqual([52]);
         }
         {
             const buffer = st.write(st.string(st.u8()), "Hii");

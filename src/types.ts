@@ -21,12 +21,11 @@ export type Serializer<T> = {
  * @group Types
  */
 export interface ReaderContext {
-    /** The current offset into `buffer` */
+    /** The current offset into `bytes` */
     offset: number;
-
-    /** cached version of `DataView(ctx.buffer)`*/
+    /** A DataView of the underlying buffer */
     view: DataView;
-    /** cached version of `Uint8Array(ctx.buffer)` */
+    /** A Uint8Array of the underlying buffer */
     bytes: Uint8Array;
 
     /**

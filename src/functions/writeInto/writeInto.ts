@@ -43,7 +43,7 @@ export interface WriteIntoOptions {
  * @group Functions
  */
 export function writeInto<T>(
-    buffer: ArrayBuffer | SharedArrayBuffer,
+    bytes: Uint8Array,
     offset: number,
     serializer: Serializer<T>,
     value: NoInfer<T>,
@@ -53,8 +53,8 @@ export function writeInto<T>(
 
     let ctx: WriterContext = {
         offset,
-        bytes: new Uint8Array(buffer),
-        view: new DataView(buffer),
+        bytes,
+        view: new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength),
         pushPath: options?.disabledErrorReporting
             ? () => {} //
             : (key) => path.push(key),

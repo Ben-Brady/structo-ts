@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { st } from "../../index.ts";
 
-const bytes = (bytes: number[]) => new Uint8Array(bytes).buffer;
+const bytes = (bytes: number[]) => new Uint8Array(bytes);
 
 describe("st.read", () => {
     it("Reads data correctly from a buffer", () => {

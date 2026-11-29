@@ -51,7 +51,7 @@ export function write<T>(
     serializer: Serializer<T>,
     value: NoInfer<T>,
     options?: WriteOptions,
-): ArrayBuffer {
+): Uint8Array {
     let initialSize = options?.initialSize ?? serializer.size ?? serializer.estimateSize?.(value);
     if (Number.isNaN(initialSize)) {
         if (Number.isNaN(options?.initialSize)) {
@@ -73,7 +73,7 @@ export function write<T>(
     scratch.resize(byteLength);
     new Uint8Array(scratch, 0, Math.min(oldSize, byteLength)).fill(0);
 
-    const ctx: WriterContext<ArrayBuffer> = {
+    const ctx: WriterContext = {
         offset: 0,
         bytes: scratchBytes,
         view: scratchView,
@@ -100,5 +100,5 @@ export function write<T>(
         throwSerializationError(err, path);
     }
 
-    return ctx.bytes.slice(0, ctx.offset).buffer;
+    return ctx.bytes.slice(0, ctx.offset);
 }
