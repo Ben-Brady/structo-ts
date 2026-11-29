@@ -48,7 +48,7 @@ export function createTestingUtils(expect: ExpectType) {
         data: number[] | Uint8Array;
     }) {
         const { serializer, expected, data } = options;
-        const value = st.read(serializer, new Uint8Array(data).buffer);
+        const value = st.read(serializer, new Uint8Array(data));
         expect(value).toEqual(expected);
     }
 
@@ -82,7 +82,7 @@ export function createTestingUtils(expect: ExpectType) {
     }) {
         const { serializer, value } = options;
 
-        const data = st.write(serializer, value);
+        const data = st.write(serializer, value).buffer;
         const result = expect(data);
         if (!result.toMatchSnapshot) {
             throw new Error("Snapshot testing not supported on expect used");
