@@ -30,10 +30,10 @@ export function read<T>(
     bytes: Uint8Array,
     options?: {
         offset?: number;
-        unsafe?: boolean;
+        disableErrorReporting?: boolean;
     },
 ): T {
-    const { offset = 0, unsafe } = options ?? {};
+    const { offset = 0, disableErrorReporting } = options ?? {};
     const path: (string | number)[] = [];
     const ctx: ReaderContext = {
         offset,
