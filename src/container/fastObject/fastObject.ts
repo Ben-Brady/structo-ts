@@ -2,6 +2,9 @@ import { st } from "../../index.ts";
 
 const definitionSymbol = Symbol();
 
+// Note: This code is messy and awful it's a patch work of fixes
+// that although have tests, haven't been integrated properly.
+
 /**
  * `fastObject` is equivelent to object but it uses eval to improve performance, additionally it omits error reporting
  *
@@ -98,8 +101,6 @@ export function fastObject<T extends Record<string, any>>(definition: {
 
     const writeFactory = new Function(...ids, `return (c,v)=>{${writeBody}}`);
     const write = writeFactory(...serializers);
-    console.log(ids);
-    console.log(writeBody);
 
     const estimateFactory = new Function(...ids, `return ${estimateFunction}`);
     const estimateSize = estimateFactory(...serializers);
