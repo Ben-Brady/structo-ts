@@ -62,12 +62,17 @@ export function fastObject<T extends Record<string, any>>(definition: {
                     : `[${JSON.stringify(key)}]`;
             }
 
-            const id = `s${Object.keys(serializers).length}`;
+            const existingIndex = serializers.findIndex((v) => v === serializer);
+            const id = (() => {
+                if (existingIndex !== -1) return ids[existingIndex];
+
+                const id = `s${Object.keys(serializers).length}`;
+                ids.push(id);
+                serializers.push(serializer);
+                return id;
+            })();
+
             const key = asDefKey(keys.at(-1)!);
-
-            ids.push(id);
-            serializers.push(serializer);
-
             writeBody += `${id}.write(c, v${path});`;
             readBody += `${key}: ${id}.read(c),`;
 
@@ -93,6 +98,8 @@ export function fastObject<T extends Record<string, any>>(definition: {
 
     const writeFactory = new Function(...ids, `return (c,v)=>{${writeBody}}`);
     const write = writeFactory(...serializers);
+    console.log(ids);
+    console.log(writeBody);
 
     const estimateFactory = new Function(...ids, `return ${estimateFunction}`);
     const estimateSize = estimateFactory(...serializers);
