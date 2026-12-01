@@ -13,9 +13,12 @@ import { st } from "../../index.ts";
  *
  * @group Containers
  */
-export function object<T extends Record<string, any>>(definition: {
-    [Key in keyof T]: st.Serializer<T[Key]>;
-}): st.Serializer<T> {
+export function object<
+    TIn extends Record<string, any>,
+    TOut extends Record<string, any>,
+>(definition: {
+    [Key in keyof TIn]: st.Serializer<TIn[Key]>;
+}): st.Serializer<TIn, TOut> {
     return {
         size: computeSize(definition),
         estimateSize: (value) => {

@@ -9,7 +9,10 @@ import { st } from "../../index.ts";
  *
  * @group Containers
  */
-export function fixedArray<T>(size: number, type: st.Serializer<T>): st.Serializer<T[]> {
+export function fixedArray<TIn, TOut = TIn>(
+    size: number,
+    type: st.Serializer<TIn>,
+): st.Serializer<TIn[], TOut[]> {
     return {
         size: type.size ? size * type.size : undefined,
         estimateSize: (value) => {

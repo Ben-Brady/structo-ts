@@ -12,10 +12,10 @@ import { st } from "../../index.ts";
  * @group Containers
  *
  */
-export function array<T>(
+export function array<TIn, TOut = TIn>(
     length: st.Serializer<number>,
-    type: st.Serializer<T>,
-): st.Serializer<T[]> {
+    type: st.Serializer<IIn>,
+): st.Serializer<TIn[], TOut[]> {
     return {
         estimateSize: (value) => {
             const lengthSize = st.estimateSize(length, value.length);

@@ -1,7 +1,10 @@
 /**
  * @group Types
  */
-export type Serializer<T> = {
+export type Serializer<TIn, TOut = TIn> = {
+    write: (ctx: WriterContext, value: TIn) => void;
+    read: (ctx: ReaderContext) => TOut;
+
     /**
      * When this is set, the type has a statically known size
      *
@@ -12,9 +15,7 @@ export type Serializer<T> = {
     /**
      * Estimate the size of writing a value, its better to over-estimate than underestimate
      */
-    estimateSize?: (value: T) => number;
-    write: (ctx: WriterContext, value: T) => void;
-    read: (ctx: ReaderContext) => T;
+    estimateSize?: (value: TIn) => number;
 };
 
 /**
@@ -83,18 +84,32 @@ export interface WriterContext extends ReaderContext {
 }
 
 /**
- * @deprecated
- * @hidden
+ * Infers the input type to a serializer
+ *
+ * ---
+ *
+ * ```ts
+ * const User = st.object({
+ *     username: st.string(st.u32()),
+ *     createdAt: st.u64BigInt(),
+ * })
+ *
+ * type User = st.Infer<typeof User>
+ * // expands to
+ * type User = {
+ *     username: string,
+ *     age: bigint,
+ * }
+ * ```
+ *
  * @group Types
  */
-export type InferInput<T extends Serializer<any>> = Infer<T>;
+export type InferInput<T extends Serializer<any>> = T extends Serializer<infer V, any> ? V : never;
 
 /**
- * @deprecated
- * @hidden
  * @group Types
  */
-export type InferOutput<T extends Serializer<any>> = Infer<T>;
+export type InferOutput<T extends Serializer<any>> = T extends Serializer<any, infer V> ? V : never;
 
 /**
  * Allows to infer the type of a serializer
@@ -117,4 +132,5 @@ export type InferOutput<T extends Serializer<any>> = Infer<T>;
  *
  * @group Types
  */
-export type Infer<T extends Serializer<any>> = T extends Serializer<infer V> ? V : never;
+export type Infer<T extends Serializer<any>> =
+    InferInput<T> extends InferOutput<T> ? InferInput<T> : never;
