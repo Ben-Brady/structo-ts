@@ -17,9 +17,9 @@ export function asUtf8(type: st.Serializer<Uint8Array>): st.Serializer<string> {
     const encoder = new TextEncoder();
     const decoder = new TextDecoder();
     return st.encodeAs(type, {
-        encode: (v) => {
-            if (typeof v !== "string") throw new Error("Expected string type");
-            return encoder.encode(v);
+        encode: (value) => {
+            st.helpers.assertIsType(value, "string");
+            return encoder.encode(value);
         },
         decode: (v) => decoder.decode(v),
     });

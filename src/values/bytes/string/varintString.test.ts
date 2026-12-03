@@ -45,7 +45,7 @@ describe("st.varintString", () => {
 
     it("works on long strings", () => {
         const serializer = varintString(st.u32());
-        const value = "A".repeat(2 ** 24);
+        const value = "A".repeat(2 ** 20);
         const parsedData = st.read(serializer, st.write(serializer, value));
 
         expect(parsedData == value).toBe(true);

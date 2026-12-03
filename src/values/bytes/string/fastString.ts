@@ -9,9 +9,11 @@ export function fastString(length: st.Serializer<number>): st.Serializer<string>
     }
 
     return {
-        estimateSize: (value) => value.length + st.estimateSize(length, value.length),
+        estimateSize: (value) => {
+            return value.length + st.estimateSize(length, value.length);
+        },
         write: (ctx, value) => {
-            if (typeof value !== "string") throw new Error("Expected String");
+            st.helpers.assertIsType(value, "string");
 
             let stringOffset = ctx.offset + length.size!;
 

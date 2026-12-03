@@ -17,7 +17,7 @@ export function varintString(length: st.Serializer<number>): st.Serializer<strin
     return {
         estimateSize: (value) => value.length + st.estimateSize(length, value.length),
         write: (ctx, value) => {
-            if (typeof value !== "string") throw new Error("Expected String");
+            st.helpers.assertIsType(value, "string");
 
             let bytes: Uint8Array;
             if (value.length * 2 > SCATCH_SIZE) {
