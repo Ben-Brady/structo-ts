@@ -2,7 +2,7 @@ import type { Serializer, ReaderContext } from "../../types.ts";
 import { throwSerializationError } from "../utils.ts";
 
 /**
- * Read a schema from an `ArrayBuffer`.
+ * Read a schema from a `Uint8Array`.
  *
  * You an specify where to read from offset
  *
@@ -26,7 +26,7 @@ import { throwSerializationError } from "../utils.ts";
  * @group Functions
  */
 export function read<T>(
-    serializer: Serializer<T>,
+    serializer: Serializer<any, T>,
     bytes: Uint8Array,
     options?: {
         offset?: number;

@@ -14,7 +14,7 @@ import { st } from "../../index.ts";
  */
 export function array<TIn, TOut = TIn>(
     length: st.Serializer<number>,
-    type: st.Serializer<IIn>,
+    type: st.Serializer<TIn, TOut>,
 ): st.Serializer<TIn[], TOut[]> {
     return {
         estimateSize: (value) => {

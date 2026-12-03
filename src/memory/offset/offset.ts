@@ -30,11 +30,11 @@ import type { st } from "../../index.ts";
  *
  * @group Memory
  */
-export function offset<T>(
-    type: st.Serializer<T>,
+export function offset<TIn, TOut>(
+    type: st.Serializer<TIn, TOut>,
     behaviour: "relative" | "absolute",
     offset: st.Serializer<number> | number,
-): st.Serializer<T> {
+): st.Serializer<TIn, TOut> {
     return {
         size: type.size,
         estimateSize: type.estimateSize,

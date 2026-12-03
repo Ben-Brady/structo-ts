@@ -11,7 +11,7 @@ import { st } from "../../index.ts";
  */
 export function fixedArray<TIn, TOut = TIn>(
     size: number,
-    type: st.Serializer<TIn>,
+    type: st.Serializer<TIn, TOut>,
 ): st.Serializer<TIn[], TOut[]> {
     return {
         size: type.size ? size * type.size : undefined,

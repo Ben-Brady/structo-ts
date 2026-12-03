@@ -27,7 +27,7 @@ export interface WriteOptions {
 }
 
 /**
- * Writes a schema into a newly allocated `ArrayBuffer`.
+ * Writes a schema into a newly allocated `Uint8Array`.
  *
  * ---
  *
@@ -48,7 +48,7 @@ export interface WriteOptions {
  * @group Functions
  */
 export function write<T>(
-    serializer: Serializer<T>,
+    serializer: Serializer<T, any>,
     value: NoInfer<T>,
     options?: WriteOptions,
 ): Uint8Array {
@@ -87,9 +87,8 @@ export function write<T>(
 
         reserve: (length: number) => {
             if (length <= 0) return;
-            while (ctx.offset + length > byteLength) {
-                byteLength = Math.ceil(byteLength * 2);
-                scratch.resize(byteLength);
+            while (ctx.offset + length > scratch.byteLength) {
+                scratch.resize(scratch.byteLength << 1);
             }
         },
     };

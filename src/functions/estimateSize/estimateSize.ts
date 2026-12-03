@@ -7,8 +7,12 @@ import type { Serializer } from "../../types.ts";
  * - checks `serializer.estimateSize(value)`
  * - otherwise `0`
  */
-export function estimateSize<T>(serializer: Serializer<T>, value: T): number {
-    if (serializer.size !== undefined) return serializer.size;
-    if (serializer.estimateSize) return serializer.estimateSize(value);
-    return 0;
+export function estimateSize<T>(serializer: Serializer<T, any>, value: T): number {
+    if (Number.isInteger(serializer.size)) {
+        return serializer.size as number;
+    } else if (serializer.estimateSize) {
+        return serializer.estimateSize(value);
+    } else {
+        return 0;
+    }
 }

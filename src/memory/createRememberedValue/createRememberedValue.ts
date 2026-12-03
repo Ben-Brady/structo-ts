@@ -1,7 +1,7 @@
 import type { st } from "../../index.ts";
 
 /**
- * createRememberedValue lets you save and recall a value when serializing
+ * createRememberedValue lets you save and recall a value when serializing, for reusing a value later on a serializer
  *
  * This is useful for checksums and other values calculated from a writen value
  *
@@ -15,7 +15,7 @@ import type { st } from "../../index.ts";
  *
  * @group Memory
  */
-export function createRememberedValue<T>() {
+export function createRememberedValue<TIn, TOut>() {
     const stack: T[] = [];
 
     /**
@@ -30,7 +30,7 @@ export function createRememberedValue<T>() {
      * })
      * ```
      * */
-    function save(serializer: st.Serializer<T>): st.Serializer<T> {
+    function save(serializer: st.Serializer<TIn, TOut>): st.Serializer<TIn, TOut> {
         return {
             size: serializer.size,
             read: (ctx) => {
@@ -64,7 +64,7 @@ export function createRememberedValue<T>() {
      * })
      * ```
      */
-    function load(behaviour: "pop" | "retain" = "pop"): st.Serializer<T> {
+    function load(behaviour: "pop" | "retain" = "pop"): st.Serializer<TIn, TOut> {
         return {
             size: 0,
             read: () => {

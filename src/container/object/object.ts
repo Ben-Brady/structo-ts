@@ -14,10 +14,10 @@ import { st } from "../../index.ts";
  * @group Containers
  */
 export function object<
-    TIn extends Record<string, any>,
-    TOut extends Record<string, any>,
+    TIn extends Record<PropertyKey, any>,
+    TOut extends Record<keyof TIn, any> = TIn,
 >(definition: {
-    [Key in keyof TIn]: st.Serializer<TIn[Key]>;
+    [Key in keyof TIn]: st.Serializer<TIn[Key], TOut[Key]>;
 }): st.Serializer<TIn, TOut> {
     return {
         size: computeSize(definition),
@@ -44,7 +44,7 @@ export function object<
                 ctx.popPath();
             }
 
-            return output as T;
+            return output as TOut;
         },
     };
 }

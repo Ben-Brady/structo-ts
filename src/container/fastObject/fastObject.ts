@@ -25,10 +25,10 @@ const definitionSymbol = Symbol();
  * @group Containers
  */
 export function fastObject<
-    TIn extends Record<string, any>,
-    TOut extends Record<string, any> = TIn,
+    TIn extends Record<PropertyKey, any>,
+    TOut extends Record<keyof TIn, any> = TIn,
 >(definition: {
-    [Key in keyof TIn]: st.Serializer<TIn[Key]>;
+    [Key in keyof TIn]: st.Serializer<TIn[Key], TOut[Key]>;
 }): st.Serializer<TIn, TOut> {
     let ids: string[] = [];
     let serializers: st.Serializer<any>[] = [];

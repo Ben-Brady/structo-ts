@@ -28,13 +28,14 @@ describe("st.createReference", () => {
 
     it("multiple runs function", () => {
         const v = st.createReference<number>();
+        const serializer = st.object({
+            a: v.pointer(st.u32()),
+            b: st.array(v.deref(), st.u8()),
+        });
 
         for (let i = 0; i < 3; i++) {
             assertEncodesAndDecodes({
-                serializer: st.object({
-                    a: v.pointer(st.u32()),
-                    b: st.array(v.deref(), st.u8()),
-                }),
+                serializer,
                 value: { a: NaN, b: [1, 3, 4] },
                 expected: { a: 3, b: [1, 3, 4] },
             });
@@ -43,8 +44,11 @@ describe("st.createReference", () => {
 
     it("handles recursive objects", () => {
         const size = st.createReference<number>();
-        //@ts-expect-error, recursive types
-        const Node = st.lazy(() =>
+        type Node = {
+            size: number;
+            nodes: Node[];
+        };
+        const Node = st.lazy<Node>(() =>
             st.object({
                 size: size.pointer(st.u32()),
                 children: st.array(size.deref(), Node),

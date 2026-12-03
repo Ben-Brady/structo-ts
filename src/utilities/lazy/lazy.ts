@@ -22,7 +22,7 @@ import { st } from "../../index.ts";
  *
  * @group Utilities
  */
-export function lazy<T>(type: () => st.Serializer<T>): st.Serializer<T> {
+export function lazy<TIn, TOut>(type: () => st.Serializer<TIn, TOut>): st.Serializer<TIn, TOut> {
     // This inheriently has to be hacky to work with the API defined
     let resolve = () => {
         resolve = () => {};

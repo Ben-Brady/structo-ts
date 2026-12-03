@@ -14,7 +14,7 @@ import { st } from "../../index.ts";
  * @group Containers
  */
 export function exhaustiveArray<TIn, TOut = TIn>(
-    type: st.Serializer<TIn>,
+    type: st.Serializer<TIn, TOut>,
 ): st.Serializer<TIn[], TOut[]> {
     return {
         estimateSize: (value) => {

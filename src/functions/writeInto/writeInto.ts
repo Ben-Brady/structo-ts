@@ -14,7 +14,7 @@ export interface WriteIntoOptions {
 }
 
 /**
- * Writes data into an existing `ArrayBuffer`, this is used to edit existing data without a copy.
+ * Writes data into an existing `Uint8Array`, this is used to edit existing data without a copy.
  *
  * Additionally, it can be used to reduce garbage collection by reusing a buffer.
  *
@@ -45,7 +45,7 @@ export interface WriteIntoOptions {
 export function writeInto<T>(
     bytes: Uint8Array,
     offset: number,
-    serializer: Serializer<T>,
+    serializer: Serializer<T, any>,
     value: NoInfer<T>,
     options?: WriteIntoOptions,
 ): number {
