@@ -2,39 +2,7 @@
 
 `bun src/comparison/index.ts`
 
-
-# Writing
-
-| 1 Entity | 250 Entity | 25k Entity |
-| -------- | ---------- | ---------- |
-| ![](./graphs/writing/entity/1.png) | ![](./graphs/writing/entity/250.png) | ![](./graphs/writing/entity/25k.png) |
-
----
-
-| 1 Users | 250 Users | 25k Users |
-| -------- | ---------- | ---------- |
-| ![](./graphs/writing/user/1.png) | ![](./graphs/writing/user/250.png) | ![](./graphs/writing/user/25k.png) |
-
-# Reading
-
-| 1 Entity | 250 Entity | 25k Entity |
-| -------- | ---------- | ---------- |
-| ![](./graphs/reading/entity/1.png) | ![](./graphs/reading/entity/250.png) | ![](./graphs/reading/entity/25k.png) |
-
----
-
-| 1 Users | 250 Users | 25k Users |
-| -------- | ---------- | ---------- |
-| ![](./graphs/reading/user/1.png) | ![](./graphs/reading/user/250.png) | ![](./graphs/reading/user/25k.png) |
-
-## Methodology
-
-There are two core scenarios:
-
-- Serializing a user with string data
-- Serializing an entity with numeric data
-
-I use each framework to best approximate the format, for any framework that doesn't use a schema I just cast the value to not add the overhead of validation.
+# User
 
 ```ts
 export type User = {
@@ -42,7 +10,15 @@ export type User = {
     name: string;
     createdAt: Date;
 };
+```
+| Writing   | Reading       |
+| -------- | ---------- |
+| ![](./graphs/writing-user.svg) | ![](./graphs/reading-user.svg) |
 
+
+# Entity
+
+```ts
 export interface Entity {
     id: number; /* u32 */
     type: number; /* u16 */
@@ -60,3 +36,11 @@ export interface Entity {
     }
 }
 ```
+
+| Entity   | User       |
+| -------- | ---------- |
+| ![](./graphs/writing-entity.svg) | ![](./graphs/reading-entity.svg) |
+
+## Methodology
+
+I use each framework to best approximate the format, for any framework that doesn't use a schema I just cast the value to not add the overhead of validation.

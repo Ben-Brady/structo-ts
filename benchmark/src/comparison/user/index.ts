@@ -5,12 +5,23 @@ import { userStructo } from "./structo.ts";
 import { userBson } from "./bson.ts";
 import { userMsgpack } from "./msgpack.ts";
 import { userProtobuf } from "./protobuf/protobuf.ts";
+import { userFlatbuffer } from "./flatbuf/flatbuf.ts";
 
 export function createUserBenchmarks(config: BenchmarkConfig) {
-    const impls = [userHandwritten, userStructo, userProtobuf, userMsgpack, userBson];
-    createBenchmark({ name: "user/1", dataset: generateData(1), impls, config });
-    createBenchmark({ name: "user/250", dataset: generateData(250), impls, config });
-    createBenchmark({ name: "user/25k", dataset: generateData(25_000), impls, config });
+    const impls = [
+        userHandwritten, //
+        userStructo,
+        userFlatbuffer,
+        userProtobuf,
+        userMsgpack,
+        userBson,
+    ];
+    createBenchmark({
+        name: "user",
+        dataset: generateData(10_000),
+        impls,
+        config,
+    });
 }
 
 export type User = {

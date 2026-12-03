@@ -16,9 +16,12 @@ export function createEntityBenchmarks(config: BenchmarkConfig) {
         entityMsgpack,
         entityBson,
     ];
-    createBenchmark({ name: "entity/1", dataset: generateData(1), impls, config });
-    createBenchmark({ name: "entity/250", dataset: generateData(250), impls, config });
-    createBenchmark({ name: "entity/25k", dataset: generateData(25_000), impls, config });
+    createBenchmark({
+        name: "entity",
+        dataset: generateData(10_000),
+        impls,
+        config,
+    });
 }
 
 export interface Entity {

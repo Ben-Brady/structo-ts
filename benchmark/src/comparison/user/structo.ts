@@ -18,6 +18,6 @@ export const userStructo: EncoderImplementation<User[]> = {
         return new Uint8Array(buffer);
     },
     decode(data) {
-        return st.read(UserList, data.buffer, { disableErrorReporting: true });
+        return st.read(UserList, data, { disableErrorReporting: true });
     },
 };

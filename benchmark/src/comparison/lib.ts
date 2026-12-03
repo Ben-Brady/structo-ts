@@ -10,9 +10,10 @@ export type EncoderImplementation<T> = {
     decode: (bytes: Uint8Array) => T;
 };
 
+const JSON_FOLDER = path.join(import.meta.dirname, "./graphs");
 let writeBenchmarks: (() => void)[] = [];
 let readBenchmarks: (() => void)[] = [];
-export async function generateBenchmarkChart(callback: () => void) {
+export async function generateBenchmarkChartData(callback: () => void) {
     callback();
     let json = "";
     await run({
@@ -23,19 +24,28 @@ export async function generateBenchmarkChart(callback: () => void) {
     const data = JSON.parse(json) as MitiatiaJSON;
     let name = data.layout.map((v) => v.name).find((v) => v)!;
     const runs = data.benchmarks.flatMap((v) => v.runs);
-    const buffer = await createChart(name, runs);
-    const filename = `graphs/${name}.png`;
-    console.log(`Generating graph for ${name}`)
+    const filename = path.join(JSON_FOLDER, `${name}.json`);
+    console.log(`Generating graph for ${name}`);
     await fs.mkdir(path.dirname(filename), { recursive: true });
-    await fs.writeFile(filename, buffer);
+    await fs.writeFile(filename, JSON.stringify(runs));
 }
 
-export async function startBenchmarks() {
+export async function runBenchmarks() {
     for (const func of writeBenchmarks) {
-        await generateBenchmarkChart(func);
+        func();
     }
     for (const func of readBenchmarks) {
-        await generateBenchmarkChart(func);
+        func();
+    }
+    await run();
+}
+
+export async function outputBenchmarksToJson() {
+    for (const func of writeBenchmarks) {
+        await generateBenchmarkChartData(func);
+    }
+    for (const func of readBenchmarks) {
+        await generateBenchmarkChartData(func);
     }
 }
 
@@ -64,7 +74,7 @@ export function createBenchmark<T>(options: {
     }
 
     writeBenchmarks.push(() => {
-        group(`writing/${name}`, () => {
+        group(`writing ${name}`, () => {
             summary(() => {
                 boxplot(() => {
                     for (const implementation of impls) {
@@ -80,7 +90,7 @@ export function createBenchmark<T>(options: {
     });
 
     readBenchmarks.push(() => {
-        group(`reading/${name}`, () => {
+        group(`reading ${name}`, () => {
             summary(() => {
                 boxplot(() => {
                     for (const implementation of impls) {

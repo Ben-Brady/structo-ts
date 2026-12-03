@@ -1,0 +1,9 @@
+table User {
+    id: string;
+    name: string;
+    created_at: double;
+}
+
+table Users {
+    users: [User];
+}

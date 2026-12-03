@@ -7,6 +7,7 @@ import {
     LineElement,
     BarElement,
     PointElement,
+    type ChartConfiguration,
 } from "chart.js";
 import { Canvas } from "skia-canvas";
 import fs from "node:fs/promises";
@@ -54,15 +55,26 @@ export async function createChart(name: string, runs: MitiatiaRun[]) {
     const getBackgroundColor = (name: string, index: number) => lookup[name] ?? borderColors[index];
 
     const canvas = new Canvas(750, 600);
-    Chart.defaults.color = "black";
-    Chart.defaults.font = {
-        size: 24,
-        // weight: "bold",
-        family: "Comic Sans",
+    const data = {
+        labels: labels,
+        datasets: [
+            {
+                data: runs.map((v) => v.stats.avg),
+                backgroundColor: names.map(getBackgroundColor),
+            },
+        ],
     };
     const chart = new Chart(canvas as any, {
         type: "bar",
+        data,
         options: {
+            font: {
+                size: 24,
+                family: "Courier",
+                weight: "bold",
+            },
+            backgroundColor: "white",
+            color: "black",
             indexAxis: "y",
             scales: {
                 y: {
@@ -70,18 +82,17 @@ export async function createChart(name: string, runs: MitiatiaRun[]) {
                     labels,
                 },
             },
-        },
-        data: {
-            labels: labels,
-            datasets: [
-                {
-                    label: "Duration",
-                    data: runs.map((v) => v.stats.avg),
-                    backgroundColor: names.map(getBackgroundColor),
+            plugins: {
+                title: {
+                    display: true,
+                    text: "Chart Title",
                 },
-            ],
+            },
         },
     });
+    chart.buildOrUpdateScales();
+    chart.buildOrUpdateControllers();
+    chart.update();
     const buffer = await canvas.toBuffer("png", { matte: "white", msaa: 4 });
     chart.destroy();
     return buffer;
