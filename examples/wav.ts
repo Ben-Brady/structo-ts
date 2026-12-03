@@ -1,22 +1,14 @@
-import { st } from "../src/index.ts";
-
 //@ts-expect-error node import
 import { readFileSync } from "node:fs";
-const path = import.meta.resolve("./data/town.wav").replace("file://", "");
-const data = readFileSync(path).buffer;
-
-const hexLiteral = (hexBytes: string[]) => {
-    const hex = hexBytes.join("");
-    const underlying = st.fixedBytes(hexBytes.length);
-    return st.literal(st.asHex(underlying), hex.toUpperCase());
-};
+import { bytesLiteral } from "./byteLiteral.ts";
+import { st } from "../src/index.ts";
 
 const fileSize = st.createReference<number>();
 type RiffFile = st.Infer<typeof RiffFile>;
 const RiffFile = st.object({
-    filetype: hexLiteral(["52", "49", "46", "46"]),
+    filetype: bytesLiteral([0x52, 0x49, 0x46, 0x46]),
     size: fileSize.pointer(st.u32()),
-    format: hexLiteral(["57", "41", "56", "45"]),
+    format: bytesLiteral([0x57, 0x41, 0x56, 0x45]),
     data: st.bytes(
         st.encodeAs(fileSize.deref(), {
             encode: (v) => v + 16,
@@ -43,7 +35,7 @@ const FormatData = st.object({
     bitsPerSample: st.u16(),
 });
 
-function readRiffFile(buffer: ArrayBuffer) {
+function readRiffFile(buffer: Uint8Array) {
     const file = st.read(RiffFile, buffer);
 
     const ctx = st.createReaderContext(file.data.buffer);
@@ -56,11 +48,13 @@ function readRiffFile(buffer: ArrayBuffer) {
     const fmtchunk = chunks.find((v) => v.format === "fmt ")!;
     const datachunk = chunks.find((v) => v.format === "data")!;
 
-    const format = st.read(FormatData, fmtchunk.data.buffer);
+    const format = st.read(FormatData, fmtchunk.data);
     const data = datachunk.data;
 
     return { format, data };
 }
 
+const path = import.meta.resolve("./data/town.wav").replace("file://", "");
+const data = new Uint8Array(readFileSync(path));
 const file = readRiffFile(data);
 console.log(file);

@@ -1,18 +1,24 @@
 import { st } from "../src";
 
 type PacketType = (typeof PacketType)[keyof typeof PacketType];
-const PacketType = {
-    MOVEMENT: 0,
-    ROTATION: 1,
-    ATTACK_PLAYER: 2,
-} as const satisfies Record<string, number>;
+const PacketType = st.asStringEnum(st.u8(), {
+    movement: 0,
+    rotation: 1,
+    attack_player: 2,
+});
+
+export type PacketBundle = st.Infer<typeof PacketBundle>;
+export const PacketBundle = st.array(
+    st.u8(),
+    st.lazy(() => Packet),
+);
 
 export type Packet = st.Infer<typeof Packet>;
 export const Packet = st.lazy(() =>
-    st.taggedUnion(st.u8(), {
-        [PacketType.MOVEMENT]: MovementPacket,
-        [PacketType.ROTATION]: RotationPacket,
-        [PacketType.ATTACK_PLAYER]: AttackPlayerPacket,
+    st.taggedUnion(PacketType, {
+        movement: MovementPacket,
+        rotation: RotationPacket,
+        attack_player: AttackPlayerPacket,
     }),
 );
 
@@ -35,31 +41,41 @@ export const AttackPlayerPacket = st.object({
     playerId: st.u32(),
 });
 
-function parsePacket(data: ArrayBuffer) {
-    const packet = st.read(Packet, data);
-
-    if (packet.type === PacketType.MOVEMENT) {
+function handlePacket(packet: Packet) {
+    if (packet.type === "movement") {
         const { x, y, z } = packet.value;
         console.log(`Moving to ${x},${y},${z}`);
     }
 
-    if (packet.type === PacketType.ROTATION) {
+    if (packet.type === "rotation") {
         const { pitch, roll, yaw } = packet.value;
         console.log(`Looking at pitch=${pitch} roll=${roll} yaw=${yaw}`);
     }
 
-    if (packet.type === PacketType.ATTACK_PLAYER) {
+    if (packet.type === "attack_player") {
         const { playerId } = packet.value;
         console.log(`Attacking player ${playerId}`);
     }
 }
 
-const data = st.write(Packet, {
-    type: PacketType.MOVEMENT,
-    value: {
-        x: 103.0,
-        y: 16.0,
-        z: -143.0,
+const packets: Packet[] = [
+    {
+        type: "movement",
+        value: { x: 103.0, y: 16.0, z: -143.0 },
     },
-});
-parsePacket(data);
+    {
+        type: "attack_player",
+        value: { playerId: 3 },
+    },
+    {
+        type: "rotation",
+        value: { pitch: 10, roll: 0, yaw: 0 },
+    },
+];
+
+const data = st.write(PacketBundle, packets);
+
+const bundle = st.read(PacketBundle, data);
+for (const packet of bundle) {
+    handlePacket(packet);
+}
