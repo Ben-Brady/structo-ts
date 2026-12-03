@@ -30,7 +30,7 @@ export function exhaustiveArray<TIn, TOut = TIn>(
             return 0;
         },
         read: (ctx) => {
-            let arr: T[] = [];
+            let arr: TOut[] = [];
 
             while (ctx.offset < ctx.view.byteLength) {
                 ctx.pushPath(arr.length - 1);

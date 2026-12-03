@@ -16,7 +16,7 @@ import type { st } from "../../index.ts";
  * @group Memory
  */
 export function createRememberedValue<TIn, TOut = TIn>() {
-    const stack: T[] = [];
+    const stack: TOut[] = [];
 
     /**
      * Transparently writes/reads the underlying value but stores the value written.
@@ -40,7 +40,6 @@ export function createRememberedValue<TIn, TOut = TIn>() {
             },
             write: (ctx, value) => {
                 serializer.write(ctx, value);
-                stack.push(value);
                 return value;
             },
         };

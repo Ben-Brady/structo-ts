@@ -18,7 +18,7 @@ import type { st } from "../../index.ts";
  * @group Memory
  */
 export function createReference<TIn, TOut = TIn>() {
-    const readStack: T[] = [];
+    const readStack: TOut[] = [];
     const writeStack: {
         offset: number;
         serializer: st.Serializer<TIn, TOut>;

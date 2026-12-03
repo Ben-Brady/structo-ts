@@ -46,9 +46,9 @@ describe("st.createReference", () => {
         const size = st.createReference<number>();
         type Node = {
             size: number;
-            nodes: Node[];
+            children: Node[];
         };
-        const Node = st.lazy<Node>(() =>
+        const Node: st.Serializer<Node> = st.lazy(() =>
             st.object({
                 size: size.pointer(st.u32()),
                 children: st.array(size.deref(), Node),
