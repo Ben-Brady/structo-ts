@@ -5,6 +5,16 @@ Create performant binary serialisers with zod style defintions.
 | [Repository](https://github.com/Ben-Brady/structo-ts) | [Quickstart](https://ben-brady.github.io/structo-ts/documents/1._Quickstart.html) | [Documentation](https://ben-brady.github.io/structo-ts/) |
 | - | - | - |
 
+- Web & Node.js/Bun compatible
+- Extremely Fast!
+    - [benchmarks](./benchmark) shows similar performance better performance than over libraries
+    - Similar performance to hand written serializationn
+- Pure Javascript, base size is <1KB and each datatype is a few hundred bytes
+    - Each serializer is completely seperate from the base library, meaning you only pay for what you use.
+- No build step
+- No fixed format
+- Extendable with your own custom datatypes, all the included types are built using only exported utilities
+
 ```bash
 npm install @nnilky/structo
 ```
@@ -29,18 +39,6 @@ send(bytes)
 const bytes = recieve()
 const { filename, createdAt, data } = st.read(File, bytes)
 ```
-
----
-
-- Web & Node.js/Bun compatible
-- Extremely Fast!
-    - [benchmarks](./benchmark) shows similar performance better performance than over libraries
-    - Similar performance to hand written serializationn
-- Pure Javascript, base size is <1KB and each datatype is a few hundred bytes
-    - Each serializer is completely seperate from the base library, meaning you only pay for what you use.
-- No build step
-- No fixed format
-- Extendable with your own custom datatypes, all the included types are built using only exported utilities
 
 ---
 
