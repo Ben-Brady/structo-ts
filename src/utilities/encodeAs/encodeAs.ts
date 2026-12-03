@@ -16,13 +16,13 @@ Lets you generate an encoder transform by providing a encode and decode function
 *         decode: (v) => v.toHex().toUpperCase(),
 *     });
 * }
-* 
+*
 * asHex(st.bytes(st.u32()))
 * ```
 *
 * @group Utilities
 */
-export function encodeAs<TIn, TOut>(
+export function encodeAs<TIn, TOut = TIn>(
     type: st.Serializer<TOut>,
     options: {
         encode: (value: TIn) => TOut;

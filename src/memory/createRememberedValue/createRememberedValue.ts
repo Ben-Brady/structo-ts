@@ -15,7 +15,7 @@ import type { st } from "../../index.ts";
  *
  * @group Memory
  */
-export function createRememberedValue<TIn, TOut>() {
+export function createRememberedValue<TIn, TOut = TIn>() {
     const stack: T[] = [];
 
     /**
