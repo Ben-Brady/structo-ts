@@ -1,0 +1,25 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`st.bool >  error on invalid value 1`] = `
+ArrayBuffer [
+  1,
+]
+`;
+
+exports[`st.bool >  error on invalid value 2`] = `
+ArrayBuffer [
+  0,
+]
+`;
+
+exports[`st.bool >  error on invalid value 3`] = `
+ArrayBuffer [
+  5,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+]
+`;

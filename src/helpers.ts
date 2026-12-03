@@ -1,4 +1,3 @@
-
 /**
  * Throws an error with an appropriate error message if less than zero.
  *
@@ -34,6 +33,34 @@ export function assertInRange<T extends number | bigint>(value: T, start: T, end
 export function assertNonNegative<T extends number | bigint>(value: T) {
     if (value < 0) {
         throw new Error(`${value} is negative`);
+    }
+}
+
+/**
+ * Throws an error with an appropriate error message if value is not of certain type
+ *
+ * ---
+ *
+ * ```ts
+ * ts.helpers.assertIsType(value, "boolean")
+ * ```
+ *
+ * `Error: 1 was of type number, expected boolean
+ */
+export function assertIsType(
+    value: any,
+    type:
+        | "string"
+        | "number"
+        | "bigint"
+        | "boolean"
+        | "symbol"
+        | "undefined"
+        | "object"
+        | "function",
+) {
+    if (typeof value != type) {
+        throw new Error(`${value} was of type "${typeof value}", expected "${type}"`);
     }
 }
 
