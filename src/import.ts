@@ -22,7 +22,6 @@ export { object } from "./container/object/object.ts";
 export { fastObject } from "./container/fastObject/fastObject.ts";
 export { packedBits } from "./container/packedBits/packedBits.ts";
 
-export { errorBoundary } from "./container/errorBoundary/errorBoundary.ts";
 export { taggedUnion } from "./container/taggedUnion/taggedUnion.ts";
 export { objectUnion } from "./container/objectUnion/objectUnion.ts";
 
@@ -54,6 +53,8 @@ export { asTypedArray } from "./transforms/asTypedArray/asTypedArray.ts";
 export { asUtf8 } from "./transforms/asUtf8/asUtf8.ts";
 export { asStringEnum } from "./transforms/asStringEnum/asStringEnum.ts";
 export { asLiteral, literal } from "./transforms/asLiteral/asLiteral.ts";
+export { asType } from "./transforms/asType/asType.ts";
+export { asFallibleType } from "./transforms/asFallibleType/asFallibleType.ts";
 
 /**
  * A group of helper functions for creating serializers
@@ -62,3 +63,5 @@ export { asLiteral, literal } from "./transforms/asLiteral/asLiteral.ts";
  * but exported for others to use.
  */
 export * as helpers from "./helpers.ts";
+
+export { asciiLiteral, fixedAscii } from "./recipes.ts";
