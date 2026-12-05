@@ -1,10 +1,10 @@
-import { st } from "../src";
+import { st } from "../src/index.ts";
 
 type PacketType = (typeof PacketType)[keyof typeof PacketType];
 const PacketType = st.asStringEnum(st.u8(), {
     movement: 0,
     rotation: 1,
-    attack_player: 2,
+    attack: 2,
 });
 
 export type PacketBundle = st.Infer<typeof PacketBundle>;
@@ -14,16 +14,15 @@ export const PacketBundle = st.array(
 );
 
 export type Packet = st.Infer<typeof Packet>;
-export const Packet = st.lazy(() =>
-    st.taggedUnion(PacketType, {
-        movement: MovementPacket,
-        rotation: RotationPacket,
-        attack_player: AttackPlayerPacket,
-    }),
-);
+export const Packet = st.objectUnion(PacketType, "type", {
+    movement: st.lazy(() => MovementPacket),
+    rotation: st.lazy(() => RotationPacket),
+    attack: st.lazy(() => AttackPacket),
+});
 
 export type MovementPacket = st.Infer<typeof MovementPacket>;
 export const MovementPacket = st.object({
+    type: st.asLiteral(PacketType, "movement"),
     x: st.f32(),
     y: st.f32(),
     z: st.f32(),
@@ -31,45 +30,49 @@ export const MovementPacket = st.object({
 
 export type RotationPacket = st.Infer<typeof RotationPacket>;
 export const RotationPacket = st.object({
+    type: st.asLiteral(PacketType, "rotation"),
     yaw: st.f32(),
     pitch: st.f16(),
     roll: st.f16(),
 });
 
-export type AttackPlayerPacket = st.Infer<typeof AttackPlayerPacket>;
-export const AttackPlayerPacket = st.object({
-    playerId: st.u32(),
+export type AttackPacket = st.Infer<typeof AttackPacket>;
+export const AttackPacket = st.object({
+    type: st.asLiteral(PacketType, "attack"),
+    targetId: st.u32(),
 });
 
 function handlePacket(packet: Packet) {
     if (packet.type === "movement") {
-        const { x, y, z } = packet.value;
-        console.log(`Moving to ${x},${y},${z}`);
+        const { x, y, z } = packet;
+        console.log(`Moving to ${packet.x},${y},${z}`);
     }
 
     if (packet.type === "rotation") {
-        const { pitch, roll, yaw } = packet.value;
-        console.log(`Looking at pitch=${pitch} roll=${roll} yaw=${yaw}`);
+        console.log(`Looking at pitch=${packet.pitch} roll=${packet.roll} yaw=${packet.yaw}`);
     }
 
-    if (packet.type === "attack_player") {
-        const { playerId } = packet.value;
-        console.log(`Attacking player ${playerId}`);
+    if (packet.type === "attack") {
+        console.log(`Attacking entity ${packet.targetId}`);
     }
 }
 
 const packets: Packet[] = [
     {
         type: "movement",
-        value: { x: 103.0, y: 16.0, z: -143.0 },
+        x: 103.0,
+        y: 16.0,
+        z: -143.0,
     },
     {
-        type: "attack_player",
-        value: { playerId: 3 },
+        type: "attack",
+        targetId: 3,
     },
     {
         type: "rotation",
-        value: { pitch: 10, roll: 0, yaw: 0 },
+        pitch: 10,
+        roll: 0,
+        yaw: 0,
     },
 ];
 
