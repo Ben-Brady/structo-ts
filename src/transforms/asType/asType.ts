@@ -1,7 +1,6 @@
 import { st } from "../../index.ts";
 
 /**
- * Used to interpret potentially falibable data
  *
  * Reads bytes type and then trys to interpret them as the target type
  *
@@ -10,7 +9,7 @@ import { st } from "../../index.ts";
  * ---
  *
  * ```ts
- * const Chunk = st.errorBoundary(st.u32(), st.object({
+ * const Chunk = st.asType(st.bytes(st.u32()), st.object({
  *     type: st.u32(),
  *     id: st.u16(),
  *     ...
@@ -18,7 +17,7 @@ import { st } from "../../index.ts";
  * ```
  *
  */
-export function errorBoundary<TIn, TOut = TIn>(
+export function asType<TIn, TOut>(
     bytes: st.Serializer<Uint8Array>,
     type: st.Serializer<TIn, TOut>,
 ): st.Serializer<TIn, TOut | Uint8Array> {
@@ -34,15 +33,7 @@ export function errorBoundary<TIn, TOut = TIn>(
         },
         read(ctx) {
             const data = bytes.read(ctx);
-
-            let value: TOut | Uint8Array;
-            try {
-                value = st.read(type, data);
-            } catch (e) {
-                value = data;
-            }
-
-            return value;
+            return st.read(type, data);
         },
     };
 }
