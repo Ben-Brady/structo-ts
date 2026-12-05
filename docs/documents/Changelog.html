@@ -1,4 +1,4 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Changelog | @nnilky/structo - v1.5.2</title><meta name="description" content="Documentation for @nnilky/structo"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script><style>
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Changelog | @nnilky/structo - v1.6.0</title><meta name="description" content="Documentation for @nnilky/structo"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script><style>
 @media (prefers-color-scheme: dark) {
   :root {
     --md-sys-color-primary: #f6be46;
@@ -157,7 +157,7 @@
   --md-sys-color-surface-container-highest: #e9e1d9
 }
 </style><link rel="stylesheet" href="../assets/material-style.css"/></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
-<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@nnilky/structo - v1.5.2</a>
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">@nnilky/structo - v1.6.0</a>
 <div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
 <ul role="listbox" id="tsd-search-results"></ul>
 <div id="tsd-search-status" aria-live="polite" aria-atomic="true">
@@ -171,17 +171,23 @@
 <div class="tsd-panel tsd-typography"><!--
 [#fffffff](https://github.com/Ben-Brady/structo-ts/commit/ffffffffffffffffffffffffffffffffffffffff)
 -->
-<h2 id="160" class="tsd-anchor-link">1.6.0<a href="#160" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h2 id="upcoming" class="tsd-anchor-link">Upcoming<a href="#upcoming" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p><strong>Additions:</strong></p>
 <ul>
+<li>Added <code>st.objectUnion</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/21bb9145a6fdc030cab8ecc4ce4baf1890aeef71">#21bb914</a></li>
+</ul>
+<h2 id="160" class="tsd-anchor-link">1.6.0<a href="#160" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><strong>Changes:</strong></p>
+<ul>
+<li>Added <code>st.bool</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/14316e6714492d5c09bf2eb7820ada7dcb9b7a5a">#14316e6</a></li>
 <li>Added <code>st.asStringEnum</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/b850b305d36b2e337e58cbbb629258a5ac8650e3">#b850b30</a></li>
-<li>Added <code>st.objectUnion</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/b850b305d36b2e337e58cbbb629258a5ac8650e3">#b850b30</a></li>
 <li>Added <code>st.fixedAscii</code> recipe. <a href="https://github.com/Ben-Brady/structo-ts/commit/fc82e721c052d956d24e939de64bba87ec0da7fb">#fc82e72</a></li>
 <li>Added <code>st.asciiLiteral</code> recipe. <a href="https://github.com/Ben-Brady/structo-ts/commit/fc82e721c052d956d24e939de64bba87ec0da7fb">#fc82e72</a></li>
 <li>Merged <code>st.enum/st.literal</code> -&gt; <code>st.asLiteral</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/72cffe6e537202f92e6fd91cca359f49b2533a36">#72cffe6</a></li>
-</ul>
-<p><strong>Changes:</strong></p>
-<ul>
+<li><code>st.write</code>, <code>st.read</code>, <code>st.writeInto</code> use <code>Uint8Array</code> instead of <code>ArrayBuffer</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/0384b8579d08dd7c5768f0ae5efd1c846946b464">#0384b85</a></li>
+<li><code>st.ReaderContext</code> no longer needs <code>ArrayBuffer</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/e614d1976a029b32ab149464b96e714a6cf3b17b">#e614d19</a></li>
+<li>Removed <code>st.fastString</code>, merged into <code>st.string</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/407c4ca7e69c34d1448fb1ad153310448f8a29b4">#407c4ca</a></li>
+<li>Removed <code>st.modify</code>, use <code>st.encodeAs</code> with an exception on the decode path. <a href="https://github.com/Ben-Brady/structo-ts/commit/4cb44572312c2a65bab9ea08d4fa54972351fffa">#4cb4457</a></li>
 <li>Inverted <code>st.object</code>/<code>st.fastObject</code> generics to let you specify the output type with a generic. <a href="https://github.com/Ben-Brady/structo-ts/commit/e66acfd9a94438a59e6c4f3edd2a2799b1d771f1">#e66acfd</a></li>
 <li>Improved error messages to <code>st.write</code> for when <code>size</code>/<code>estimateSize</code> return <code>NaN</code>. <a href="https://github.com/Ben-Brady/structo-ts/commit/f358d6c8c00d79c975c7e38afa906c65403e00ed">#f358d6c</a></li>
 </ul>
@@ -258,9 +264,9 @@
 <div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
 <details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h3>On This Page</h3></summary>
-<div class="tsd-accordion-details"><a href="#160"><span>1.6.0</span></a><a href="#152"><span>1.5.2</span></a><a href="#151"><span>1.5.1</span></a><a href="#150"><span>1.5.0</span></a></div></details></div>
+<div class="tsd-accordion-details"><a href="#upcoming"><span>Upcoming</span></a><a href="#160"><span>1.6.0</span></a><a href="#152"><span>1.5.2</span></a><a href="#151"><span>1.5.1</span></a><a href="#150"><span>1.5.0</span></a></div></details></div>
 <div class="site-menu">
-<nav class="tsd-navigation"><a href="../modules.html">@nnilky/structo - v1.5.2</a>
+<nav class="tsd-navigation"><a href="../modules.html">@nnilky/structo - v1.6.0</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
 <li>Loading...</li></ul></nav></div></div></div><footer>
 <p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
