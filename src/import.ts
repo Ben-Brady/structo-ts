@@ -14,8 +14,8 @@ export { estimateSize } from "./functions/estimateSize/estimateSize.ts";
 
 export { createTestingUtils } from "./testing-utils.ts";
 
-export { array, list } from "./container/array/array.ts";
-export { exhaustiveArray, exhuastiveArray } from "./container/exhuastiveArray/exhaustiveArray.ts";
+export { array } from "./container/array/array.ts";
+export { exhaustiveArray } from "./container/exhuastiveArray/exhaustiveArray.ts";
 export { fixedArray } from "./container/fixedArray/fixedArray.ts";
 
 export { object } from "./container/object/object.ts";

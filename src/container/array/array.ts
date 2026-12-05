@@ -52,9 +52,3 @@ export function array<TIn, TOut>(
         },
     };
 }
-
-/**
- * @deprecated use `array`
- * @hidden
- */
-export const list = array;

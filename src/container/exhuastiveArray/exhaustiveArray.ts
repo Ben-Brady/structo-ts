@@ -48,9 +48,3 @@ export function exhaustiveArray<TIn, TOut>(
         },
     };
 }
-
-/**
- * @deprecated typo export
- * @hidden
- */
-export const exhuastiveArray = exhaustiveArray;

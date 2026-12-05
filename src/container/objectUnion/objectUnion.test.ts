@@ -145,7 +145,7 @@ describe("st.objectUnion", () => {
         expectTypeOf(serializer).toEqualTypeOf<Expected>();
     });
 
-    it("Works with a tag using st.literal", () => {
+    it("Works with a tag using st.asLiteral", () => {
         const asciiByte = st.asAscii(st.fixedBytes(1));
         const TagType = st.asLiteral(asciiByte, "a", "b", "C");
         st.objectUnion(TagType, "tag", {

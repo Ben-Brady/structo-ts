@@ -27,12 +27,12 @@ type ValueOf<T extends Record<PropertyKey, any>> = T[keyof T];
  * });
  *
  * const MovementPacket = st.object({
- *     tag: st.literal(PacketTag, "movement"),
+ *     tag: st.asLiteral(PacketTag, "movement"),
  *     speed: st.f32(),
  * });
  *
  * const MenuActionPacket = st.object({
- *     tag: st.literal(PacketTag, "menu-action"),
+ *     tag: st.asLiteral(PacketTag, "menu-action"),
  *     actionId: st.u16(),
  * });
  * ```
