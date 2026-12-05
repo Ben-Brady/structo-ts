@@ -1,8 +1,7 @@
-import { asLiteral, st } from "../../index.ts";
+import { st } from "../../index.ts";
 import { describe, expect, expectTypeOf, it } from "vitest";
 
-const { assertEncodesAndDecodes, assertEncodeThrows, assertEncodesAsSize, assertMatchesSnapshot } =
-    st.createTestingUtils(expect);
+const { assertEncodesAndDecodes, assertMatchesSnapshot } = st.createTestingUtils(expect);
 
 describe("st.objectUnion", () => {
     it("Works with number tags", () => {
@@ -65,11 +64,11 @@ describe("st.objectUnion", () => {
             actionId: st.u16(),
         });
 
-        assertEncodesAndDecodes({
+        assertMatchesSnapshot({
             serializer: Packet,
             value: { tag: "movement", direction: { x: 1, y: 2, z: 2 } },
         });
-        assertEncodesAndDecodes({
+        assertMatchesSnapshot({
             serializer: Packet,
             value: { tag: "menu-action", menuId: 1, actionId: 2 },
         });
