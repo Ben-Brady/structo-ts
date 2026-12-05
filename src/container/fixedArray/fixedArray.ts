@@ -9,7 +9,7 @@ import { st } from "../../index.ts";
  *
  * @group Containers
  */
-export function fixedArray<TIn, TOut = TIn>(
+export function fixedArray<TIn, TOut>(
     size: number,
     type: st.Serializer<TIn, TOut>,
 ): st.Serializer<TIn[], TOut[]> {

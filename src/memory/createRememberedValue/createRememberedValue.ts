@@ -15,8 +15,8 @@ import type { st } from "../../index.ts";
  *
  * @group Memory
  */
-export function createRememberedValue<TIn, TOut = TIn>() {
-    const stack: TOut[] = [];
+export function createRememberedValue<T>() {
+    const stack: T[] = [];
 
     /**
      * Transparently writes/reads the underlying value but stores the value written.
@@ -30,7 +30,9 @@ export function createRememberedValue<TIn, TOut = TIn>() {
      * })
      * ```
      * */
-    function save(serializer: st.Serializer<TIn, TOut>): st.Serializer<TIn, TOut> {
+    function save<TIn, TOut extends T>(
+        serializer: st.Serializer<TIn, TOut>,
+    ): st.Serializer<TIn, TOut> {
         return {
             size: serializer.size,
             read: (ctx) => {
@@ -63,7 +65,7 @@ export function createRememberedValue<TIn, TOut = TIn>() {
      * })
      * ```
      */
-    function load(behaviour: "pop" | "retain" = "pop"): st.Serializer<TIn, TOut> {
+    function load(behaviour: "pop" | "retain" = "pop"): st.Serializer<T> {
         return {
             size: 0,
             read: () => {

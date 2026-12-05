@@ -17,11 +17,11 @@ import type { st } from "../../index.ts";
  *
  * @group Memory
  */
-export function createReference<TIn, TOut = TIn>() {
-    const readStack: TOut[] = [];
+export function createReference<T>() {
+    const readStack: T[] = [];
     const writeStack: {
         offset: number;
-        serializer: st.Serializer<TIn, TOut>;
+        serializer: st.Serializer<T>;
     }[] = [];
 
     /**
@@ -39,7 +39,7 @@ export function createReference<TIn, TOut = TIn>() {
      * })
      * ```
      */
-    function pointer(serializer: st.Serializer<TIn, TOut>): st.Serializer<TIn, TOut> {
+    function pointer(serializer: st.Serializer<T>): st.Serializer<T> {
         const size = serializer.size;
         if (size === undefined) throw new Error("Serializer must be sized");
 
@@ -76,7 +76,7 @@ export function createReference<TIn, TOut = TIn>() {
      * })
      * ```
      */
-    function deref(): st.Serializer<TIn, TOut> {
+    function deref(): st.Serializer<T> {
         return {
             size: 0,
             read: () => {

@@ -22,7 +22,7 @@ Lets you generate an encoder transform by providing a encode and decode function
 *
 * @group Utilities
 */
-export function encodeAs<TIn, TOut = TIn>(
+export function encodeAs<TIn, TOut>(
     type: st.Serializer<TOut>,
     options: {
         encode: (value: TIn) => TOut;

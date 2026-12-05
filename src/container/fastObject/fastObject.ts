@@ -26,7 +26,7 @@ const definitionSymbol = Symbol();
  */
 export function fastObject<
     TIn extends Record<PropertyKey, any>,
-    TOut extends Record<keyof TIn, any> = TIn,
+    TOut extends Record<keyof TIn, any>,
 >(definition: {
     [Key in keyof TIn]: st.Serializer<TIn[Key], TOut[Key]>;
 }): st.Serializer<TIn, TOut> {

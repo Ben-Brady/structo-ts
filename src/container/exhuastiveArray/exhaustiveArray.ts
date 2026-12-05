@@ -13,7 +13,7 @@ import { st } from "../../index.ts";
  *
  * @group Containers
  */
-export function exhaustiveArray<TIn, TOut = TIn>(
+export function exhaustiveArray<TIn, TOut>(
     type: st.Serializer<TIn, TOut>,
 ): st.Serializer<TIn[], TOut[]> {
     return {
