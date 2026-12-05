@@ -1,60 +1,46 @@
 //@ts-expect-error node import
-import { readFileSync } from "node:fs";
-import { bytesLiteral } from "./byteLiteral.ts";
+import * as fs from "node:fs";
 import { st } from "../src/index.ts";
 
-const fileSize = st.createReference<number>();
-type RiffFile = st.Infer<typeof RiffFile>;
-const RiffFile = st.object({
-    filetype: bytesLiteral([0x52, 0x49, 0x46, 0x46]),
-    size: fileSize.pointer(st.u32()),
-    format: bytesLiteral([0x57, 0x41, 0x56, 0x45]),
-    data: st.bytes(
-        st.encodeAs(fileSize.deref(), {
-            encode: (v) => v + 16,
-            decode: (v) => v - 16,
+type WavFile = st.Infer<typeof WavFile>;
+const WavFile = st.object({
+    filetype: st.asciiLiteral("RIFF"),
+    body: st.asType(
+        st.bytes(st.u32("little")),
+        st.object({
+            format: st.asciiLiteral("WAVE"),
+
+            metadata: st.object({
+                infoHeader: st.asciiLiteral("fmt "),
+                infoLength: st.asLiteral(st.u32("little"), 16),
+                audioFormat: st.u16(),
+                channels: st.u16(),
+                frequency: st.u32(),
+                bytePerSecond: st.u32(),
+                bytePerBlock: st.u16(),
+                bitsPerSample: st.u16(),
+            })
+
+            dataChunk: st.object({
+                dataHeader: st.asciiLiteral("data"),
+                audioData: st.bytes(st.u32("little")),
+            })
         }),
     ),
 });
 
-const chunkSize = st.createReference<number>();
-type RiffChunk = st.Infer<typeof RiffChunk>;
-const RiffChunk = st.object({
-    format: st.asAscii(st.fixedBytes(4)),
-    size: chunkSize.pointer(st.u32("little")),
-    data: st.bytes(chunkSize.deref()),
-});
-
-type FormatData = st.Infer<typeof FormatData>;
-const FormatData = st.object({
-    audioFormat: st.u16(),
-    channels: st.u16(),
-    frequency: st.u32(),
-    bytePerSecond: st.u32(),
-    bytePerBlock: st.u16(),
-    bitsPerSample: st.u16(),
-});
-
-function readRiffFile(buffer: Uint8Array) {
-    const file = st.read(RiffFile, buffer);
-
-    const ctx = st.createReaderContext(file.data.buffer);
-
-    let chunks: RiffChunk[] = [];
-    while (ctx.offset < file.data.byteLength) {
-        chunks.push(RiffChunk.read(ctx));
-    }
-
-    const fmtchunk = chunks.find((v) => v.format === "fmt ")!;
-    const datachunk = chunks.find((v) => v.format === "data")!;
-
-    const format = st.read(FormatData, fmtchunk.data);
-    const data = datachunk.data;
-
-    return { format, data };
-}
-
 const path = import.meta.resolve("./data/town.wav").replace("file://", "");
-const data = new Uint8Array(readFileSync(path));
-const file = readRiffFile(data);
-console.log(file);
+const data = new Uint8Array(fs.readFileSync(path));
+
+const wav = st.read(WavFile, data);
+console.log(wav);
+
+// // Amplify the volume
+// const audioData = (() => {
+//     if (wav.body.bitsPerSample == 8) return new Int8Array(wav.body.audioData);
+//     if (wav.body.bitsPerSample == 16) return new Int16Array(wav.body.audioData);
+//     if (wav.body.bitsPerSample == 32) return new Int32Array(wav.body.audioData);
+//     throw new Error(`Unsupported bit count: ${wav.body.bitsPerSample}`);
+// })();
+// const maxVolume = 256 ** audioData.BYTES_PER_ELEMENT - 1;
+// audioData.map((v) => Math.min(maxVolume, v * 1.1));

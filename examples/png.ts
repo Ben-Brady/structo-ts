@@ -1,19 +1,19 @@
-import { st } from "../src";
+import { st } from "../src/index.ts";
+import * as fs from "node:fs";
 
-import { readFileSync } from "node:fs";
 const path = import.meta.resolve("./data/image.png").replace("file://", "");
-const data = readFileSync(path).buffer;
+const data = fs.readFileSync(path).buffer;
 
 const hexLiteral = (hexBytes: string[]) => {
     const hex = hexBytes.join("");
     const underlying = st.fixedBytes(hexBytes.length);
-    return st.literal(st.asHex(underlying), hex.toUpperCase());
+    return st.asLiteral(st.asHex(underlying), hex.toUpperCase());
 };
 
 const PngFile = st.lazy(() =>
     st.object({
         header: hexLiteral(["89", "50", "4E", "47", "0D", "0A", "1A", "0A"]),
-        chunks: st.exhuastiveArray(GenericChunk),
+        chunks: st.exhaustiveArray(GenericChunk),
     }),
 );
 
