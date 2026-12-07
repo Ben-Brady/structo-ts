@@ -40,14 +40,11 @@ export function fastObject<
 
     const isIdent = (key: string) => key.match(/^[a-zA-Z_][a-zA-Z0-9_]*$/);
     const asDefKey = (key: string) => {
-        if (isIdent(key)) {
-            return key;
-        } else {
-            key = key //
-                .replace("\'", "\\\'")
-                .replace('"', '\\"');
-            return `["${key}"]`;
-        }
+        if (isIdent(key)) return key;
+        key = key //
+            .replace("'", "\\'")
+            .replace('"', '\\"');
+        return `["${key}"]`;
     };
     function generateSerializers(serializer: st.Serializer<any>, keys: string[]) {
         if (definitionSymbol in serializer) {
