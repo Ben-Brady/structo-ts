@@ -1,7 +1,7 @@
 import { st } from "../../../index.ts";
 import { describe, expect, it } from "vitest";
 import { SCATCH_SIZE, varintString } from "./varintString.ts";
-const { assertEncodesAndDecodes, assertEncodeThrows, assertEncodesAsSize } =
+const { assertEncodesAndDecodes, assertEncodeThrows, assertEncodesAsSize, assertDecodeThrows } =
     st.createTestingUtils(expect);
 
 describe("st.varintString", () => {
@@ -79,6 +79,13 @@ describe("st.varintString", () => {
         assertEncodeThrows({
             serializer: varintString(st.u8()),
             value: "A".repeat(256),
+        });
+    });
+
+    it("errors on invalid length", () => {
+        assertDecodeThrows({
+            serializer: varintString(st.u32()),
+            data: [255, 255, 255, 255, 0, 0, 0, 0],
         });
     });
 });

@@ -1,6 +1,7 @@
 import { st } from "../../../index.ts";
 import { describe, expect, it } from "vitest";
-const { readWrite, assertEncodesAndDecodes, assertEncodeThrows } = st.createTestingUtils(expect);
+const { readWrite, assertEncodesAndDecodes, assertEncodeThrows, assertDecodeThrows } =
+    st.createTestingUtils(expect);
 
 for (const behaviour of ["copy", "reference"] as const) {
     describe(`st.bytes(${behaviour})`, () => {
@@ -34,5 +35,12 @@ for (const behaviour of ["copy", "reference"] as const) {
                 value: new Uint8Array(256),
             });
         });
+
+        it("errors when too long to read", () => {
+            assertDecodeThrows({
+                serializer: st.bytes(st.u32(), behaviour), //
+                data: [255, 255, 255, 255, 0, 0, 0, 0],
+            });
+        }, 10);
     });
 }

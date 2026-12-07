@@ -9,13 +9,12 @@ import { st } from "../../../index.ts";
  * - `copy` **(default)** returns a `UInt8Array` with a newly allocated ArrayBuffer
  * - `reference` returns a `UInt8Array` referencing the original buffer
  *
- * `"reference"` can reduce memory usage by preventing new allocations,
- * however it requires the original data to remain. Meaning if your
- * only using a small subsection it will actual use more memory.
+ * `"reference"` can reduce prevent a new allocation, however it hs some considerations:
  *  - be careful not to call `.transfer` on the original
- * buffer, as this will break the reference. AD
- * - the .buffer attribute will still reference the full buffer, so will have
+ * buffer, as this will break the reference.
+ * - the `.buffer` attribute will still reference the input buffer, so will have
  * different behaviour to `"copy"`
+ * - It prevents the original buffer being garbage collected, so it can actually increase memory usage.
  *
  * Because of the complexitiies of using `"reference"`, `"copy"` is the default.
  *
@@ -25,6 +24,7 @@ import { st } from "../../../index.ts";
  * const File = st.object({
  *     name: st.string(st.u32()),
  *     contents: st.bytes(st.u32()),
+ *     contents: st.bytes(st.u32(), "reference"),
  * })
  * ```
  *
@@ -39,19 +39,20 @@ export function bytes(
         write: (ctx, value) => {
             length.write(ctx, value.byteLength);
 
-            ctx.reserve((length.size ?? 0) + value.byteLength);
+            ctx.reserve(value.byteLength);
             ctx.bytes.set(value, ctx.offset);
             ctx.offset += value.byteLength;
         },
         read: (ctx) => {
             const size = length.read(ctx);
+            st.helpers.assertHasRemainingSpace(ctx, size);
 
-            const slice =
+            const value =
                 readBehaviour === "copy"
                     ? ctx.bytes.slice(ctx.offset, ctx.offset + size)
                     : ctx.bytes.subarray(ctx.offset, ctx.offset + size);
             ctx.offset += size;
-            return slice;
+            return value;
         },
     };
 }

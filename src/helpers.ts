@@ -1,3 +1,5 @@
+import type { ReaderContext } from "./types.ts";
+
 /**
  * Throws an error with an appropriate error message if less than zero.
  *
@@ -95,5 +97,23 @@ export function assertInteger(value: number) {
 export function assertSupported(value: any, name: string) {
     if (!value) {
         throw new Error(`Your client does not support ${name}`);
+    }
+}
+
+/**
+ * Throws an error with an appropriate error message if there is not `size` after the current offset
+ *
+ * ---
+ *
+ * ```ts
+ * ts.helpers.assertHasRemainingSpace(ctx, 10)
+ * ```
+ *
+ * `Error: Tried to read 10 bytes with 5 bytes left`
+ */
+export function assertHasRemainingSpace(ctx: ReaderContext, size: number) {
+    const remaining = ctx.bytes.byteLength - ctx.offset;
+    if (remaining < size) {
+        throw new Error(`Tried to read ${size} bytes with ${remaining} bytes left`);
     }
 }

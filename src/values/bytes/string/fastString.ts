@@ -34,6 +34,8 @@ export function fastString(length: st.Serializer<number>): st.Serializer<string>
         },
         read: (ctx) => {
             const size = length.read(ctx);
+            st.helpers.assertHasRemainingSpace(ctx, size);
+
             let target = ctx.bytes.subarray(ctx.offset, ctx.offset + size);
             ctx.offset += size;
             return decoder.decode(target);

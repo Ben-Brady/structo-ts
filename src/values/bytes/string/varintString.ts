@@ -36,6 +36,7 @@ export function varintString(length: st.Serializer<number>): st.Serializer<strin
         },
         read: (ctx) => {
             const size = length.read(ctx);
+            st.helpers.assertHasRemainingSpace(ctx, size);
 
             const section = ctx.bytes.subarray(ctx.offset, ctx.offset + size);
             ctx.offset += size;
