@@ -1,10 +1,7 @@
 import { st } from "../../index.ts";
 import { describe, expect, it } from "vitest";
-const {
-    assertEncodesAndDecodes,
-    assertEncodeThrows,
-    assertMatchesSnapshot,
-} = st.createTestingUtils(expect);
+const { assertEncodesAndDecodes, assertEncodeThrows, assertDecodeThrows, assertMatchesSnapshot } =
+    st.createTestingUtils(expect);
 
 describe("st.array", () => {
     it("encode correctly", () => {
@@ -32,6 +29,13 @@ describe("st.array", () => {
         assertEncodeThrows({
             serializer: st.array(st.u8(), st.u16()),
             value: [-1],
+        });
+    });
+
+    it("throws error on too long length", () => {
+        assertDecodeThrows({
+            serializer: st.array(st.u32(), st.u16()),
+            data: [255, 255, 255, 255, 0],
         });
     });
 
