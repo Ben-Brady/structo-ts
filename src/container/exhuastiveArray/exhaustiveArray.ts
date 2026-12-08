@@ -3,7 +3,7 @@ import { st } from "../../index.ts";
 /**
  * `st.exhaustiveArray` does not store it's size, instead reading until the end of the `ArrayBuffer`
  *
- * This means it cannot be nested inside other objects and must be the last property
+ * This means it be the last property as it's overwrite anything afterwards
  *
  * ---
  *
