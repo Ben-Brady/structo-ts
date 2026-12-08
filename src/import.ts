@@ -6,6 +6,7 @@ export type {
     InferInput,
     InferOutput,
 } from "./types.ts";
+
 export { write, type WriteOptions } from "./functions/write/write.ts";
 export { writeInto, type WriteIntoOptions } from "./functions/writeInto/writeInto.ts";
 export { read } from "./functions/read/read.ts";
@@ -25,6 +26,7 @@ export { packedBits } from "./container/packedBits/packedBits.ts";
 export { taggedUnion } from "./container/taggedUnion/taggedUnion.ts";
 export { objectUnion } from "./container/objectUnion/objectUnion.ts";
 
+export { flatten } from "./utilities/flatten/flatten.ts";
 export { lazy } from "./utilities/lazy/lazy.ts";
 export { void } from "./utilities/void/void.ts";
 export { encodeAs } from "./utilities/encodeAs/encodeAs.ts";
@@ -52,7 +54,7 @@ export { asHex } from "./transforms/asHex/asHex.ts";
 export { asTypedArray } from "./transforms/asTypedArray/asTypedArray.ts";
 export { asUtf8 } from "./transforms/asUtf8/asUtf8.ts";
 export { asStringEnum } from "./transforms/asStringEnum/asStringEnum.ts";
-export { asLiteral, literal } from "./transforms/asLiteral/asLiteral.ts";
+export { asLiteral } from "./transforms/asLiteral/asLiteral.ts";
 export { asType } from "./transforms/asType/asType.ts";
 export { asFallibleType } from "./transforms/asFallibleType/asFallibleType.ts";
 
