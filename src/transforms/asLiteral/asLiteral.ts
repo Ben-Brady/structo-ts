@@ -8,9 +8,7 @@ import { st } from "../../index.ts";
  * ```ts
  * const header = st.object({
  *     version: st.asLiteral(st.u32(), 2026)
- *     version: st.asLiteral(st.u32(), 2022, 2025, 2026)
- *     // spread array syntax
- *     version: st.asLiteral(st.u32(), ...[2022, 2025, 2026])
+ *     version: st.asLiteral(st.u32(), [2022, 2025, 2026])
  * })
  * ```
  *
