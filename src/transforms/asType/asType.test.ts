@@ -6,11 +6,11 @@ const { assertEncodesAndDecodes, assertEncodeThrows, assertDecodesFrom } =
 
 describe("st.asType", () => {
     expectTypeOf(st.asType(st.bytes(st.u8()), st.string(st.u16()))).toEqualTypeOf<
-        st.Serializer<string, string | Uint8Array>
+        st.Serializer<string, string>
     >();
 
     expectTypeOf(st.asType(st.bytes(st.u8()), st.u16())).toEqualTypeOf<
-        st.Serializer<number, number | Uint8Array>
+        st.Serializer<number, number>
     >();
 
     it("encode correctly", () => {
@@ -30,6 +30,35 @@ describe("st.asType", () => {
                 st.fixedArray(500, st.u8()),
             ),
             value: Array.from({ length: 500 }, () => 0),
+        });
+    });
+
+    it("Decodes to spec", () => {
+        assertDecodesFrom({
+            serializer: st.asType(
+                st.bytes(st.u32()),
+                st.object({
+                    a: st.u16(),
+                    b: st.u8(),
+                }),
+            ),
+            data: [3, 0, 0, 0, 10, 0, 2],
+            expected: { a: 10, b: 2 },
+        });
+    });
+
+    it("allow nested writing", () => {
+        const serializer = st.flatten(
+            st.object({ a: st.asLiteral(st.u8(), 1) }),
+            st.asType(
+                st.bytes(st.u8()), //
+                st.object({ b: st.asLiteral(st.u8(), 2) }),
+            ),
+        );
+
+        assertEncodesAndDecodes({
+            serializer,
+            value: { a: 1, b: 2 },
         });
     });
 });

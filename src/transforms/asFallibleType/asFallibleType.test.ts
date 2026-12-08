@@ -23,6 +23,18 @@ describe("st.asFallibleType", () => {
         });
     });
 
+    it("allow nested writing", () => {
+        const serializer = st.object({
+            a: st.asLiteral(st.u8(), 1),
+            body: st.asFallibleType(st.bytes(st.u8()), st.object({ b: st.asLiteral(st.u8(), 2) })),
+        });
+
+        assertEncodesAndDecodes({
+            serializer,
+            value: { a: 1, body: { b: 2 } },
+        });
+    });
+
     it("throws error if encoded value is too big", () => {
         assertEncodeThrows({
             serializer: st.asFallibleType(

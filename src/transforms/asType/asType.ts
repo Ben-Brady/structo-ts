@@ -1,10 +1,7 @@
 import { st } from "../../index.ts";
 
 /**
- *
- * Reads bytes type and then trys to interpret them as the target type
- *
- * Returns a Uint8Array if the data fails to parse, either by over-run or exception.
+ * Reads bytes type and then trys to interpret them as the target type, designed for chunk based formats
  *
  * ---
  *
@@ -20,7 +17,7 @@ import { st } from "../../index.ts";
 export function asType<TIn, TOut>(
     bytes: st.Serializer<Uint8Array>,
     type: st.Serializer<TIn, TOut>,
-): st.Serializer<TIn, TOut | Uint8Array> {
+): st.Serializer<TIn, TOut> {
     const lengthSize = st.estimateSize(bytes, new Uint8Array());
     return {
         estimateSize(value) {
