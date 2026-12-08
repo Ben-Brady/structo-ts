@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`st.objectUnion > Works with st.Add 1`] = `
+ArrayBuffer [
+  0,
+  0,
+  60,
+  0,
+  64,
+  0,
+  64,
+]
+`;
+
+exports[`st.objectUnion > Works with st.Add 2`] = `
+ArrayBuffer [
+  1,
+  1,
+  0,
+  2,
+  0,
+]
+`;
