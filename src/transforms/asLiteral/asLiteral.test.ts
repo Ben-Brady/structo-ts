@@ -13,16 +13,16 @@ describe("st.asLiteral", () => {
             value: "foo",
         });
     });
-    
+
     it("encode correctly with multiple valuse", () => {
         {
-            const serializer = st.asLiteral(st.u8(), 0, 1, 2);
+            const serializer = st.asLiteral(st.u8(), [0, 1, 2]);
             assertEncodesAndDecodes({ serializer, value: 0 });
             assertEncodesAndDecodes({ serializer, value: 1 });
             assertEncodesAndDecodes({ serializer, value: 2 });
         }
         {
-            const serializer = st.asLiteral(st.string(st.u8()), "boo", "far");
+            const serializer = st.asLiteral(st.string(st.u8()), ["boo", "far"]);
             assertEncodesAndDecodes({ serializer, value: "boo" });
             assertEncodesAndDecodes({ serializer, value: "far" });
         }
@@ -30,7 +30,7 @@ describe("st.asLiteral", () => {
 
     it("invalid literal errors", () => {
         assertEncodeThrows({
-            serializer: st.asLiteral(st.u8(), 0, 1),
+            serializer: st.asLiteral(st.u8(), [0, 1]),
             value: 2,
         });
         assertEncodeThrows({
