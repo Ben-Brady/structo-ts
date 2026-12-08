@@ -13,12 +13,12 @@ import { st } from "../../index.ts";
  *
  * @group Containers
  */
-export function object<
-    TIn extends Record<PropertyKey, any>,
-    TOut extends Record<keyof TIn, any> = TIn,
->(definition: {
-    [Key in keyof TIn]: st.Serializer<TIn[Key], TOut[Key]>;
-}): st.Serializer<TIn, TOut> {
+export function object<T extends Record<string, st.Serializer<any>>>(
+    definition: T,
+): st.Serializer<
+    { [Key in keyof T]: st.InferInput<T[Key]> },
+    { [Key in keyof T]: st.InferOutput<T[Key]> }
+> {
     return {
         size: computeSize(definition),
         estimateSize: (value) => {
@@ -36,7 +36,7 @@ export function object<
             }
         },
         read: (ctx) => {
-            const output: Record<string, any> = {};
+            const output = {} as Record<keyof T, any>;
 
             for (const key in definition) {
                 ctx.pushPath(key);
@@ -44,7 +44,7 @@ export function object<
                 ctx.popPath();
             }
 
-            return output as TOut;
+            return output;
         },
     };
 }

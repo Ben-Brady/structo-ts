@@ -24,12 +24,12 @@ const definitionSymbol = Symbol();
  *
  * @group Containers
  */
-export function fastObject<
-    TIn extends Record<PropertyKey, any>,
-    TOut extends Record<keyof TIn, any>,
->(definition: {
-    [Key in keyof TIn]: st.Serializer<TIn[Key], TOut[Key]>;
-}): st.Serializer<TIn, TOut> {
+export function fastObject<T extends Record<string, st.Serializer<any>>>(
+    definition: T,
+): st.Serializer<
+    { [Key in keyof T]: st.InferInput<T[Key]> },
+    { [Key in keyof T]: st.InferOutput<T[Key]> }
+> {
     let ids: string[] = [];
     let serializers: st.Serializer<any>[] = [];
 
