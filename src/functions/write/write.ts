@@ -1,10 +1,6 @@
 import type { Serializer, WriterContext } from "../../types.ts";
 import { throwSerializationError } from "../utils.ts";
 
-const scratch = new ArrayBuffer(4096, { maxByteLength: 1024 * 1024 * 512 });
-const scratchBytes = new Uint8Array(scratch);
-const scratchView = new DataView(scratch);
-
 /**
  * The options used for `write`
  *
@@ -47,6 +43,7 @@ export interface WriteOptions {
  *
  * @group Functions
  */
+
 export function write<T>(
     serializer: Serializer<T, any>,
     value: NoInfer<T>,
@@ -68,16 +65,13 @@ export function write<T>(
     }
 
     const path: (string | number)[] = [];
-    let byteLength = initialSize || 4096;
-    const oldSize = scratch.byteLength;
-    scratch.resize(byteLength);
-    new Uint8Array(scratch, 0, Math.min(oldSize, byteLength)).fill(0);
+    const scratch = acquireScratch(initialSize || 4096);
+    const [buffer, bytes, view] = scratch;
 
     const ctx: WriterContext = {
         offset: 0,
-        bytes: scratchBytes,
-        view: scratchView,
-
+        bytes,
+        view,
         pushPath: options?.disableErrorReporting
             ? () => {} //
             : (key) => path.push(key),
@@ -87,8 +81,8 @@ export function write<T>(
 
         reserve: (length: number) => {
             if (length <= 0) return;
-            while (ctx.offset + length > scratch.byteLength) {
-                scratch.resize(scratch.byteLength << 1);
+            while (ctx.offset + length > buffer.byteLength) {
+                buffer.resize(buffer.byteLength << 1);
             }
         },
     };
@@ -97,7 +91,34 @@ export function write<T>(
         serializer.write(ctx, value);
     } catch (err) {
         throwSerializationError(err, path);
+    } finally {
+        releaseScratch(scratch);
     }
 
     return ctx.bytes.slice(0, ctx.offset);
+}
+
+// We need to do this to allow nested st.writes for utilities such as st.asType
+// Otherwise you get weird bugs where it's writing data incorrectly and it's hard to understand why
+type Scratch = [buffer: ArrayBuffer, bytes: Uint8Array, view: DataView];
+const scratches: Scratch[] = [];
+
+function acquireScratch(byteLength: number) {
+    if (scratches.length === 0) {
+        const buffer = new ArrayBuffer(4096, { maxByteLength: 1024 * 1024 * 512 });
+        const bytes = new Uint8Array(buffer);
+        const view = new DataView(buffer);
+        scratches.push([buffer, bytes, view]);
+    }
+    const scratch = scratches.pop()!;
+
+    const buffer = scratch[0];
+    const oldSize = buffer.byteLength;
+    buffer.resize(byteLength);
+    new Uint8Array(buffer, 0, Math.min(oldSize, byteLength)).fill(0);
+    return scratch;
+}
+
+function releaseScratch(scratch: Scratch) {
+    scratches.push(scratch);
 }
