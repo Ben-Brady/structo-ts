@@ -3,4 +3,4 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-non-null-assertion */
 
 export { User } from './user.ts';
-export { UserList } from './user-list.ts';
+export { Users } from './users.ts';
