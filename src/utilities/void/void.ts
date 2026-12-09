@@ -13,7 +13,7 @@ import type { st } from "../../index.ts";
  */
 const Void = (): st.Serializer<undefined> => ({
     size: 0,
-    read: () => undefined,
+    read: () => {},
     write: () => {},
 });
 
