@@ -27,7 +27,7 @@ export function s8(): st.Serializer<number> {
 /**
  * 16bit signed integer
  *
- * little endian by default
+ * `little` endian by default
  *
  * ---
  *
@@ -61,7 +61,7 @@ export function s16(endian: "little" | "big" = "little"): st.Serializer<number> 
 /**
  * 32bit signed integer
  *
- * little endian by default
+ * `little` endian by default
  *
  * ---
  *
@@ -95,7 +95,7 @@ export function s32(endian: "little" | "big" = "little"): st.Serializer<number> 
 /**
  * 64bit signed integer
  *
- * little endian by default
+ * `little` endian by default
  *
  * ---
  *

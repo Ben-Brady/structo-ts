@@ -27,7 +27,7 @@ export function u8(): st.Serializer<number> {
 /**
  * 16 bit unsigned integer
  *
- * little endian by default
+ * `little` endian by default
  *
  * ---
  *
@@ -61,7 +61,7 @@ export function u16(endian: "little" | "big" = "little"): st.Serializer<number> 
 /**
  * 32 bit unsigned integer
  *
- * little endian by default
+ * `little` endian by default
  *
  * ---
  *
@@ -95,7 +95,7 @@ export function u32(endian: "little" | "big" = "little"): st.Serializer<number> 
 /**
  * 64 bit unsigned integer
  *
- * little endian by default
+ * `little` endian by default
  *
  * ---
  *

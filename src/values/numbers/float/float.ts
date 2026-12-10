@@ -3,7 +3,7 @@ import type { st } from "../../../index.ts";
 /**
  * 16bit float
  *
- * Little endian by default
+ * `little` endian by default
  *
  *  ---
  *
@@ -36,7 +36,7 @@ export function f16(endian: "little" | "big" = "little"): st.Serializer<number> 
 
 /** 32bit float
  *
- * Little endian by default
+ * `little` endian by default
  *
  *  ---
  *
@@ -69,7 +69,7 @@ export function f32(endian: "little" | "big" = "little"): st.Serializer<number> 
 
 /** 64bit float
  *
- * Little endian by default
+ * `little` endian by default
  *
  *  ---
  *

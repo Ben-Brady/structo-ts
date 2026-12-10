@@ -1,9 +1,9 @@
 import { st } from "../../../index.ts";
 
 /**
- * 64bit unsigned interger, read into a bigints
+ * 64bit unsigned interger, read into as a `BigInt`
  *
- * Little endian by default
+ * `little` endian by default
  *
  * ---
  *
@@ -34,7 +34,7 @@ export function u64BigInt(endian: "little" | "big" = "little"): st.Serializer<bi
 /**
  * 64bit signed interger, read into a bigints
  *
- * Little endian by default
+ * `little` endian by default
  *
  * ---
  *
