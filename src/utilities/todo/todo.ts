@@ -18,7 +18,7 @@ import type { st } from "../../index.ts";
  *
  * @group Utilities
  */
-export const todo = (): st.Serializer<any> => ({
+export const todo = <T = any>(): st.Serializer<T> => ({
     size: 0,
     read: () => {
         throw new Error("TODO: Type not implemented");
