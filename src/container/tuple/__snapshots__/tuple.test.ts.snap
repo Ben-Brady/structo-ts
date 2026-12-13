@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`st.tuple > encodes snapshots 1`] = `
+ArrayBuffer [
+  123,
+  3,
+  102,
+  111,
+  111,
+]
+`;
+
+exports[`st.tuple > encodes snapshots 2`] = `
+ArrayBuffer [
+  123,
+  1,
+  0,
+  3,
+  0,
+  0,
+  0,
+]
+`;

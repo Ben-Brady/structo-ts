@@ -17,6 +17,7 @@ export { createTestingUtils } from "./testing-utils.ts";
 export { array } from "./container/array/array.ts";
 export { exhaustiveArray } from "./container/exhuastiveArray/exhaustiveArray.ts";
 export { fixedArray } from "./container/fixedArray/fixedArray.ts";
+export { tuple } from "./container/tuple/tuple.ts";
 
 export { object } from "./container/object/object.ts";
 export { fastObject } from "./container/fastObject/fastObject.ts";
