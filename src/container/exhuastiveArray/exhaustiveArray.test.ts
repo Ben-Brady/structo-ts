@@ -45,18 +45,18 @@ describe("st.exhaustiveArray", () => {
 
     it("nested arrays encode correctly", () => {
         assertEncodesAndDecodes({
-            serializer: st.exhuastiveArray(st.exhuastiveArray(st.u16())), //
+            serializer: st.exhaustiveArray(st.exhaustiveArray(st.u16())), //
             value: [[1, 2]],
         });
     });
 
     it(`matches snapshots`, () => {
         assertMatchesSnapshot({
-            serializer: st.exhuastiveArray(st.string(st.u16())), //
+            serializer: st.exhaustiveArray(st.string(st.u16())), //
             value: ["foo", "bar", "baz"],
         });
         assertMatchesSnapshot({
-            serializer: st.exhuastiveArray(st.u8()), //
+            serializer: st.exhaustiveArray(st.u8()), //
             value: [0, 1, 2, 3],
         });
     });
