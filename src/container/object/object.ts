@@ -1,7 +1,15 @@
 import { st } from "../../index.ts";
 
+type Prettify<T> = { [K in keyof T]: T[K] } & {};
+type NoUndefinedField<T> = { [P in keyof T]-?: NoUndefinedField<NonNullable<T[P]>> };
+type OmitNever<T> = { [K in keyof T as T[K] extends never ? never : K]: T[K] };
+type RemoveUndefined<T> = Prettify<OmitNever<NoUndefinedField<T>>>;
 /**
  * `st.object` is similar to a C struct without any padding, values are stored in the order defined
+ *
+ * Additionally, any type that is null/undefined is non-required for the type for instance `st.padding) is omitted from the type.
+ *
+ * ---
  *
  * ```ts
  * st.object({
@@ -16,11 +24,20 @@ import { st } from "../../index.ts";
 export function object<T extends Record<string, st.Serializer<any>>>(
     definition: T,
 ): st.Serializer<
-    { [Key in keyof T]: st.InferInput<T[Key]> },
-    { [Key in keyof T]: st.InferOutput<T[Key]> }
+    RemoveUndefined<{ [Key in keyof T]: st.InferInput<T[Key]> }>,
+    RemoveUndefined<{ [Key in keyof T]: st.InferInput<T[Key]> }>
 > {
+    let size: number | undefined = 0;
+    for (const serializer of Object.values(definition)) {
+        if (serializer.size === undefined) {
+            size = undefined;
+            break;
+        }
+        size += serializer.size;
+    }
+
     return {
-        size: computeSize(definition),
+        size,
         estimateSize: (value) => {
             let total = 0;
             for (const key in definition) {
@@ -44,17 +61,7 @@ export function object<T extends Record<string, st.Serializer<any>>>(
                 ctx.popPath();
             }
 
-            return output;
+            return output as any;
         },
     };
-}
-
-function computeSize(definition: Record<string, st.Serializer<any>>): number | undefined {
-    let total = 0;
-    for (const serializer of Object.values(definition)) {
-        if (serializer.size === undefined) return undefined;
-        total += serializer.size;
-    }
-
-    return total;
 }

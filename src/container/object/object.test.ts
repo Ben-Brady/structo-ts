@@ -1,10 +1,7 @@
 import { st } from "../../index.ts";
 import { describe, expect, expectTypeOf, it } from "vitest";
-const {
-    assertEncodesAndDecodes,
-    assertEncodesAs,
-    assertMatchesSnapshot,
-} = st.createTestingUtils(expect);
+const { assertEncodesAndDecodes, assertEncodesAs, assertMatchesSnapshot } =
+    st.createTestingUtils(expect);
 
 describe("st.object", () => {
     it("encodes correctly", () => {
@@ -85,4 +82,11 @@ describe("st.object", () => {
             string: string;
         }>
     >();
+
+    // expectTypeOf(
+    //     st.object({
+    //         a: st.asDate(st.u64()),
+    //         b: st.void(),
+    //     }),
+    // ).toEqualTypeOf<st.Serializer<{ a: Date }>>();
 });

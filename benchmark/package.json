@@ -8,6 +8,7 @@
   "type": "module",
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
+    "@mitata/counters": "^0.0.8",
     "@nnilky/structo": "link:..",
     "bson": "^7.3.4",
     "chart.js": "^4.6.2",

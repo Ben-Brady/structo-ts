@@ -1,4 +1,4 @@
-import { st } from "../../index.js";
+import { st } from "../../index.ts";
 
 export const bool = (): st.Serializer<boolean> => ({
     size: 1,

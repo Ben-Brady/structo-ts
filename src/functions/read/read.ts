@@ -2,6 +2,24 @@ import type { Serializer, ReaderContext } from "../../types.ts";
 import { throwSerializationError } from "../utils.ts";
 
 /**
+ * The options used for `st.read`
+ *
+ * @group Functions
+ */
+export interface ReadOptions {
+    /**
+     * The offset to read into the buffer from
+     */
+    offset?: number;
+
+    /**
+     * Disable error reporting
+     *
+     * This can be useful to gain a small amount of performance
+     */
+    disableErrorReporting?: boolean;
+}
+/**
  * Read a schema from a `Uint8Array`.
  *
  * You an specify where to read from offset
@@ -28,11 +46,16 @@ import { throwSerializationError } from "../utils.ts";
 export function read<T>(
     serializer: Serializer<any, T>,
     bytes: Uint8Array,
-    options?: {
-        offset?: number;
-        disableErrorReporting?: boolean;
-    },
+    options?: ReadOptions,
 ): T {
+    return readSize(serializer, bytes, options)[1];
+}
+
+export function readSize<T>(
+    serializer: Serializer<any, T>,
+    bytes: Uint8Array,
+    options?: ReadOptions,
+): [number, T] {
     const { offset = 0, disableErrorReporting } = options ?? {};
     const path: (string | number)[] = [];
     const ctx: ReaderContext = {
@@ -48,7 +71,9 @@ export function read<T>(
     };
 
     try {
-        return serializer.read(ctx);
+        const value = serializer.read(ctx);
+        const size = ctx.offset - offset;
+        return [size, value];
     } catch (e) {
         throwSerializationError(e, path);
     }

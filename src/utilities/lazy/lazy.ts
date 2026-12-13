@@ -29,7 +29,7 @@ export function lazy<TIn, TOut>(type: () => st.Serializer<TIn, TOut>): st.Serial
         const { size, estimateSize, write, read } = type();
         Object.defineProperties(serializer, {
             size: { get: () => size },
-            estimateSize: { get: () => estimateSize },
+            estimateSize: { value: estimateSize },
             read: { value: read },
             write: { value: write },
         });

@@ -46,7 +46,6 @@ export function bytes(
         read: (ctx) => {
             const size = length.read(ctx);
             st.helpers.assertHasRemainingSpace(ctx, size);
-
             const value =
                 readBehaviour === "copy"
                     ? ctx.bytes.slice(ctx.offset, ctx.offset + size)

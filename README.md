@@ -3,7 +3,7 @@
 Create performant binary serialisers with zod style defintions.
 
 | [Repository](https://github.com/Ben-Brady/structo-ts) | [Quickstart](https://ben-brady.github.io/structo-ts/documents/1._Quickstart.html) | [Documentation](https://ben-brady.github.io/structo-ts/) |
-| - | - | - |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------- |
 
 - Web & Node.js/Bun compatible
 - Extremely Fast!
@@ -47,11 +47,13 @@ const { filename, createdAt, data } = st.read(File, bytes)
 The source code of these bencharmsk can be found [here](./benchmark).
 
 ### Reading
-| | |
-| -------- | ---------- |
+
+|                                          |                                            |
+| ---------------------------------------- | ------------------------------------------ |
 | ![](./benchmark/graphs/reading-user.svg) | ![](./benchmark/graphs/reading-entity.svg) |
 
 ### Writing
-|    | |
-| -------- | ---------- |
-| ![](./benchmark/graphs/writing-user.svg) | ![](./benchmark/graphs/reading-user.svg) |
+
+|                                          |                                            |
+| ---------------------------------------- | ------------------------------------------ |
+| ![](./benchmark/graphs/writing-user.svg) | ![](./benchmark/graphs/writing-entity.svg) |

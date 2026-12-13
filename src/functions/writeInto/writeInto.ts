@@ -8,6 +8,11 @@ import { throwSerializationError } from "../utils.ts";
  */
 export interface WriteIntoOptions {
     /**
+     * The offset to write from
+     */
+    offset?: number;
+
+    /**
      * Disable error reporting
      */
     disabledErrorReporting?: boolean;
@@ -44,21 +49,21 @@ export interface WriteIntoOptions {
  */
 export function writeInto<T>(
     bytes: Uint8Array,
-    offset: number,
     serializer: Serializer<T, any>,
     value: NoInfer<T>,
     options?: WriteIntoOptions,
 ): number {
+    const { offset = 0, disabledErrorReporting } = options ?? {};
     const path: (string | number)[] = [];
 
     let ctx: WriterContext = {
         offset,
         bytes,
         view: new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength),
-        pushPath: options?.disabledErrorReporting
+        pushPath: disabledErrorReporting
             ? () => {} //
             : (key) => path.push(key),
-        popPath: options?.disabledErrorReporting
+        popPath: disabledErrorReporting
             ? () => {} //
             : () => path.pop(),
         reserve: () => {},
