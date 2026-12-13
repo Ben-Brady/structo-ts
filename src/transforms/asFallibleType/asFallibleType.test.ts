@@ -37,10 +37,13 @@ describe("st.asFallibleType", () => {
         assertDecodesFrom({
             serializer: st.asFallibleType(
                 st.bytes(st.u8()), //
-                st.object({ a: st.u8(), b: st.u8() }),
+                st.object({
+                    a: st.u8(),
+                    b: st.u8(),
+                }),
             ),
             data: [1, 3, 3],
-            expected: new Uint8Array([3]) as Uint8Array<ArrayBufferLike>,
+            expected: new Uint8Array([3]),
         });
     });
 });

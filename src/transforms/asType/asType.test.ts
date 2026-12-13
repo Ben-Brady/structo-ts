@@ -32,15 +32,4 @@ describe("st.asType", () => {
             value: Array.from({ length: 500 }, () => 0),
         });
     });
-
-    it("falls back to bytes if decoding fails ", () => {
-        assertDecodesFrom({
-            serializer: st.asType(
-                st.bytes(st.u8()), //
-                st.object({ a: st.u8(), b: st.u8() }),
-            ),
-            data: [1, 3, 3],
-            expected: new Uint8Array([3]) as Uint8Array<ArrayBufferLike>,
-        });
-    });
 });
