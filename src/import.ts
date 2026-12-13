@@ -28,6 +28,8 @@ export { objectUnion } from "./container/objectUnion/objectUnion.ts";
 export { lazy } from "./utilities/lazy/lazy.ts";
 export { void } from "./utilities/void/void.ts";
 export { encodeAs } from "./utilities/encodeAs/encodeAs.ts";
+export { todo } from "./utilities/todo/todo.ts";
+export { never } from "./utilities/never/never.ts";
 
 export { padding } from "./utilities/padding/padding.ts";
 export { offset } from "./memory/offset/offset.ts";
@@ -52,7 +54,7 @@ export { asHex } from "./transforms/asHex/asHex.ts";
 export { asTypedArray } from "./transforms/asTypedArray/asTypedArray.ts";
 export { asUtf8 } from "./transforms/asUtf8/asUtf8.ts";
 export { asStringEnum } from "./transforms/asStringEnum/asStringEnum.ts";
-export { asLiteral, literal } from "./transforms/asLiteral/asLiteral.ts";
+export { asLiteral } from "./transforms/asLiteral/asLiteral.ts";
 export { asType } from "./transforms/asType/asType.ts";
 export { asFallibleType } from "./transforms/asFallibleType/asFallibleType.ts";
 
