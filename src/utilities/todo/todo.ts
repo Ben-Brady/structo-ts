@@ -18,12 +18,12 @@ import type { st } from "../../index.ts";
  *
  * @group Utilities
  */
-export const todo = <T = any>(): st.Serializer<T> => ({
+export const todo = <T = any>(msg?: string): st.Serializer<T> => ({
     size: 0,
     read: () => {
-        throw new Error("TODO: Type not implemented");
+        throw new Error(`TODO: ${msg ?? "Type not implemented"}`);
     },
     write: () => {
-        throw new Error("TODO: Type not implemented");
+        throw new Error(`TODO: ${msg ?? "Type not implemented"}`);
     },
 });
