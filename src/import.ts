@@ -26,11 +26,13 @@ export { packedBits } from "./container/packedBits/packedBits.ts";
 export { taggedUnion } from "./container/taggedUnion/taggedUnion.ts";
 export { objectUnion } from "./container/objectUnion/objectUnion.ts";
 
-export { lazy } from "./utilities/lazy/lazy.ts";
-export { void } from "./utilities/void/void.ts";
 export { encodeAs } from "./utilities/encodeAs/encodeAs.ts";
+export { lazy } from "./utilities/lazy/lazy.ts";
+
+export { void } from "./utilities/void/void.ts";
 export { todo } from "./utilities/todo/todo.ts";
 export { never } from "./utilities/never/never.ts";
+export { constant } from "./utilities/constant/constant.ts";
 
 export { padding } from "./utilities/padding/padding.ts";
 export { offset } from "./memory/offset/offset.ts";
