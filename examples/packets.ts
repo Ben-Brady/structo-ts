@@ -44,8 +44,7 @@ export const AttackPacket = st.object({
 
 function handlePacket(packet: Packet) {
     if (packet.type === "movement") {
-        const { x, y, z } = packet;
-        console.log(`Moving to ${packet.x},${y},${z}`);
+        console.log(`Moving to ${packet.x},${packet.y},${packet.z}`);
     }
 
     if (packet.type === "rotation") {

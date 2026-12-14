@@ -6,7 +6,6 @@ const {
     assertEncodesAs,
     assertDecodesFrom,
     assertEncodeThrows,
-    assertEncodesAsSize,
     assertMatchesSnapshot,
 } = st.createTestingUtils(expect);
 

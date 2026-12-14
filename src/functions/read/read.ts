@@ -19,7 +19,7 @@ import { throwSerializationError } from "../utils.ts";
  * ```
  *
  *
- * @param offset what offset to read the data from
+ * @param options.offset what offset to read the data from
  *
  * @throws {Error} If serialization fails, throws an error with a path to what caused the error
  *

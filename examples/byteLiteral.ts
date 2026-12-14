@@ -1,4 +1,4 @@
-import { st } from "../src";
+import { st } from "../src/index.ts";
 
 export function bytesLiteral(bytes: Uint8Array | number[]): st.Serializer<Uint8Array> {
     bytes = new Uint8Array(bytes);

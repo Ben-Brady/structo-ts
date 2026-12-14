@@ -1,4 +1,4 @@
-import { st } from "../src";
+import { st } from "../src/index.ts";
 
 export type Entity = st.Infer<typeof Entity>;
 export const Entity = st.object({

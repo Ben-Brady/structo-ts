@@ -1,6 +1,6 @@
 import { st } from "../../index.ts";
 import { describe, expect, it } from "vitest";
-const { assertEncodesAndDecodes, assertEncodesAs, assertEncodesAsSize, assertMatchesSnapshot } =
+const { assertEncodesAndDecodes, assertEncodesAsSize, assertMatchesSnapshot } =
     st.createTestingUtils(expect);
 
 describe("st.constant", () => {

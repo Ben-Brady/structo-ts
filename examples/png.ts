@@ -2,7 +2,7 @@ import { st } from "../src/index.ts";
 import * as fs from "node:fs";
 
 const path = import.meta.resolve("./data/image.png").replace("file://", "");
-const data = fs.readFileSync(path).buffer;
+const data = fs.readFileSync(path);
 
 const hexLiteral = (hexBytes: string[]) => {
     const hex = hexBytes.join("");

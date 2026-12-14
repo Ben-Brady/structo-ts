@@ -1,4 +1,3 @@
-//@ts-expect-error node import
 import * as fs from "node:fs";
 import { st } from "../src/index.ts";
 
@@ -19,12 +18,12 @@ const WavFile = st.object({
                 bytePerSecond: st.u32(),
                 bytePerBlock: st.u16(),
                 bitsPerSample: st.u16(),
-            })
+            }),
 
             dataChunk: st.object({
                 dataHeader: st.asciiLiteral("data"),
                 audioData: st.bytes(st.u32("little")),
-            })
+            }),
         }),
     ),
 });

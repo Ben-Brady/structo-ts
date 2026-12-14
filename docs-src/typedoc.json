@@ -29,11 +29,5 @@
         "Memory",
         "Recipies"
     ],
-    "intentionallyNotExported": [
-        "InferObject",
-        "InferUnion",
-        "TypedArray",
-        "TypedArrayLike",
-        "ExpectType"
-    ]
+    "intentionallyNotExported": ["InferUnion", "TypedArray", "TypedArrayLike", "ExpectType"]
 }

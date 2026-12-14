@@ -27,6 +27,6 @@
         "noUncheckedSideEffectImports": true,
         "types": ["node"]
     },
-    "include": ["src/**/*.ts", "examples/**/*.ts"],
+    "include": ["src/**/*.ts"],
     "files": ["src/index.ts"]
 }

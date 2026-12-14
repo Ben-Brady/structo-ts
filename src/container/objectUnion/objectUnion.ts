@@ -1,7 +1,5 @@
 import { st } from "../../index.ts";
 
-type ValueOf<T extends Record<PropertyKey, any>> = T[keyof T];
-
 /**
  * `st.objectUnion` is a union type, that stores the tag in the key of an object.
  *
@@ -46,7 +44,7 @@ export function objectUnion<
     tagType: st.Serializer<TTag>,
     tagKey: keyof st.Infer<TVariants[TTag]>,
     variants: TVariants,
-): st.Serializer<st.Infer<ValueOf<TVariants>>> {
+): st.Serializer<st.Infer<TVariants[keyof TVariants]>> {
     return {
         estimateSize(value) {
             if (!value[tagKey]) return 0;
