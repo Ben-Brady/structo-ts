@@ -147,7 +147,7 @@ describe("st.objectUnion", () => {
 
     it("Works with a tag using st.asLiteral", () => {
         const asciiByte = st.asAscii(st.fixedBytes(1));
-        const TagType = st.asLiteral(asciiByte, "a", "b", "C");
+        const TagType = st.asLiteral(asciiByte, ["a", "b", "C"]);
         st.objectUnion(TagType, "tag", {
             a: st.object({ tag: st.asLiteral(TagType, "a") }),
             b: st.object({ tag: st.asLiteral(TagType, "b") }),

@@ -18,8 +18,9 @@ import { st } from "../../index.ts";
  */
 export function asLiteral<TType, const TLiteral extends TType>(
     type: st.Serializer<TType>,
-    ...values: TLiteral[]
+    values: TLiteral | TLiteral[],
 ): st.Serializer<TLiteral> {
+    if (!Array.isArray(values)) values = [values];
     return st.encodeAs(type, {
         encode: (value: TLiteral) => {
             if (!values.includes(value)) throw new Error(`Invalid literal value: ${value}`);
@@ -32,9 +33,3 @@ export function asLiteral<TType, const TLiteral extends TType>(
         },
     });
 }
-
-/**
- * @deprecated renamed to `st.asLiteral`
- * @hidden
-*/
-export const literal = asLiteral;
