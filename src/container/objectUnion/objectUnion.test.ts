@@ -5,7 +5,7 @@ const { assertEncodesAndDecodes, assertMatchesSnapshot } = st.createTestingUtils
 
 describe("st.objectUnion", () => {
     it("Works with number tags", () => {
-        const TagType = st.asLiteral(st.u8(), 0, 1);
+        const TagType = st.asLiteral(st.u8(), [0, 1]);
         const serializer = st.objectUnion(TagType, "tag", {
             0: st.object({
                 tag: st.asLiteral(st.u8(), 0),
