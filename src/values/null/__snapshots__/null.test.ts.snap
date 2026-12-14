@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`st.null > matches snapshot 1`] = `
+ArrayBuffer [
+  0,
+]
+`;
+
+exports[`st.null > matches snapshot 2`] = `
+ArrayBuffer [
+  3,
+  0,
+  0,
+  0,
+  0,
+]
+`;

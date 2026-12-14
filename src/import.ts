@@ -44,6 +44,7 @@ export { bytes } from "./values/bytes/bytes/bytes.ts";
 export { fixedBytes } from "./values/bytes/fixedBytes/fixedBytes.ts";
 
 export { bool } from "./values/bool/bool.ts";
+export { null } from "./values/null/null.ts";
 export { f16, f32, f64 } from "./values/numbers/float/float.ts";
 export { s64BigInt, u64BigInt } from "./values/numbers/bigints/bigints.ts";
 export { s8, s16, s32, s64 } from "./values/numbers/sint/sint.ts";

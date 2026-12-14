@@ -65,6 +65,23 @@ export function assertIsType(
 }
 
 /**
+ * Throws an error with an appropriate error message if value is not of certain type
+ *
+ * ---
+ *
+ * ```ts
+ * ts.helpers.assertIsType(value, "boolean")
+ * ```
+ *
+ * `Error: 1 was of type number, expected boolean
+ */
+export function assertIsEqual(actual: any, expected: any) {
+    if (expected != actual) {
+        throw new Error(`value was not ${expected}, got ${actual}`);
+    }
+}
+
+/**
  * Throws an error with an appropriate error message if `number.isInteger` is false.
  *
  * ---
