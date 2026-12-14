@@ -20,7 +20,7 @@ import { st } from "../../index.ts";
 export function asType<TIn, TOut>(
     bytes: st.Serializer<Uint8Array>,
     type: st.Serializer<TIn, TOut>,
-): st.Serializer<TIn, TOut | Uint8Array> {
+): st.Serializer<TIn, TOut> {
     const lengthSize = st.estimateSize(bytes, new Uint8Array());
     return {
         estimateSize(value) {

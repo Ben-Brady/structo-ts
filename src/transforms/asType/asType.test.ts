@@ -1,16 +1,15 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { st } from "../../index.ts";
 
-const { assertEncodesAndDecodes, assertEncodeThrows, assertDecodesFrom } =
-    st.createTestingUtils(expect);
+const { assertEncodesAndDecodes, assertEncodeThrows } = st.createTestingUtils(expect);
 
 describe("st.asType", () => {
     expectTypeOf(st.asType(st.bytes(st.u8()), st.string(st.u16()))).toEqualTypeOf<
-        st.Serializer<string, string | Uint8Array>
+        st.Serializer<string, string>
     >();
 
     expectTypeOf(st.asType(st.bytes(st.u8()), st.u16())).toEqualTypeOf<
-        st.Serializer<number, number | Uint8Array>
+        st.Serializer<number, number>
     >();
 
     it("encode correctly", () => {
