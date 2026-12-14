@@ -1,6 +1,5 @@
 import { bench, boxplot, group, run, summary } from "mitata";
 import * as fs from "node:fs/promises";
-import { createChart } from "./chart.ts";
 import path from "node:path";
 
 export type EncoderImplementation<T> = {
@@ -56,19 +55,18 @@ export interface BenchmarkConfig {
 
 export function createBenchmark<T>(options: {
     name: string;
-    dataset: T;
+    generateData: () => T;
     impls: EncoderImplementation<T>[];
     config?: BenchmarkConfig;
 }) {
-    const { name, dataset, impls, config } = options;
+    const { name, generateData, impls, config } = options;
     const { compact = false } = config ?? {};
 
     for (const { encode, decode } of impls) {
+        const dataset = generateData();
         const firstVersion = encode(dataset);
         const secondVersion = encode(decode(firstVersion));
         if (!bytesEqual(firstVersion, secondVersion)) {
-            console.log(decode(firstVersion)[0]);
-            console.log(decode(secondVersion)[0]);
             throw new Error(`Did not match for benchmark "${name}"`);
         }
     }
@@ -80,7 +78,14 @@ export function createBenchmark<T>(options: {
                     for (const implementation of impls) {
                         const { encode } = implementation;
                         const baseline = implementation.baseline === true;
-                        bench(`${implementation.name}`, () => encode(dataset))
+                        bench(`${implementation.name}`, function* () {
+                            yield {
+                                [0]: generateData,
+                                bench(data: ReturnType<typeof generateData>) {
+                                    return encode(data);
+                                },
+                            };
+                        })
                             .compact(compact)
                             .baseline(baseline);
                     }
@@ -95,9 +100,15 @@ export function createBenchmark<T>(options: {
                 boxplot(() => {
                     for (const implementation of impls) {
                         const { encode, decode } = implementation;
-                        const data = encode(dataset);
                         const baseline = implementation.baseline === true;
-                        bench(`${implementation.name}`, () => decode(data))
+                        bench(`${implementation.name}`, function* () {
+                            yield {
+                                [0]: () => encode(generateData()),
+                                bench(data: Uint8Array) {
+                                    return decode(data);
+                                },
+                            };
+                        })
                             .compact(compact)
                             .baseline(baseline);
                     }

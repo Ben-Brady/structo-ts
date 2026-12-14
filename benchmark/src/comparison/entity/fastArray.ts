@@ -1,0 +1,50 @@
+import { st } from "@nnilky/structo";
+
+/**
+ * `st.array` is a dynamically sized array
+ *
+ * Note: Length is read/writen first, then the values in order
+ *
+ * ```
+ * st.array(st.u32(), User)
+ * ```
+ *
+ * @group Containers
+ *
+ */
+export function fastArray<TIn, TOut>(
+    length: st.Serializer<number>,
+    type: st.Serializer<TIn, TOut>,
+): st.Serializer<TIn[], TOut[]> {
+    return {
+        estimateSize: (value) => {
+            const lengthSize = st.estimateSize(length, value.length);
+            if (type.size) {
+                const contentSize = value.length * type.size;
+                return lengthSize + contentSize;
+            } else if (type.estimateSize) {
+                let contentSize = 0;
+                for (const element of value) {
+                    contentSize += type.estimateSize(element);
+                }
+                return lengthSize + contentSize;
+            } else {
+                return lengthSize;
+            }
+        },
+        write: (ctx, value) => {
+            length.write(ctx, value.length);
+            for (let i = 0; i < value.length; i++) {
+                type.write(ctx, value[i]);
+            }
+        },
+        read: (ctx) => {
+            const size = length.read(ctx);
+            const arr = new Array(size);
+            for (let i = 0; i < size; i++) {
+                arr[i] = type.read(ctx);
+            }
+            return arr;
+        },
+    };
+}

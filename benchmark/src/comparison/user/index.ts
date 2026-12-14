@@ -18,7 +18,7 @@ export function createUserBenchmarks(config: BenchmarkConfig) {
     ];
     createBenchmark({
         name: "user",
-        dataset: generateData(10_000),
+        generateData: () => generateData(10_000),
         impls,
         config,
     });

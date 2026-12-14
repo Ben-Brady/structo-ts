@@ -47,6 +47,8 @@
   ],
   "scripts": {
     "build": "tsc",
+    "bench": "cd benchmark && node src/comparison/index.ts",
+    "bench:update": "cd benchmark && node src/comparison/graph.ts && python3 src/comparison/graph.py",
     "prepublish": "tsc",
     "check": "tsc --noEmit",
     "docs:generate": "typedoc --options ./docs-src/typedoc.json",

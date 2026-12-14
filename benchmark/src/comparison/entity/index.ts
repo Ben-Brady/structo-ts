@@ -6,6 +6,7 @@ import { entityStructo } from "./structo.ts";
 import { entityMsgpack } from "./msgpack.ts";
 import { entityProtobuf } from "./protobuf/protobuf.ts";
 import { entityFlatbuffer } from "./flatbuf/flatbuf.ts";
+import { createRNG, randInt, randIntSeeded, randRange, randRangeSeeded } from "../random.ts";
 
 export function createEntityBenchmarks(config: BenchmarkConfig) {
     const impls = [
@@ -18,7 +19,7 @@ export function createEntityBenchmarks(config: BenchmarkConfig) {
     ];
     createBenchmark({
         name: "entity",
-        dataset: generateData(10_000),
+        generateData: () => generateData(100),
         impls,
         config,
     });
@@ -47,22 +48,22 @@ export interface Vec3 {
 
 export function generateData(size: number): Entity[] {
     return Array.from({ length: size }, (_, i): Entity => {
-        faker.seed(i);
+        const rng = createRNG(i);
         return {
-            id: faker.number.int({ max: 2 ** 32 - 1 }),
-            type: faker.number.int({ max: 2 ** 16 - 1 }),
-            health: faker.number.int({ max: 2 ** 16 - 1 }),
+            id: randIntSeeded(rng, 0, 2 ** 32 - 1),
+            type: randIntSeeded(rng, 0, 2 ** 16 - 1),
+            health: randIntSeeded(rng, 0, 2 ** 16 - 1),
             position: {
-                x: faker.number.float({ min: -9999999, max: 9999999 }),
-                y: faker.number.float({ min: -9999999, max: 9999999 }),
-                z: faker.number.float({ min: -9999999, max: 9999999 }),
+                x: randRangeSeeded(rng, -9999999, 9999999),
+                y: randRangeSeeded(rng, -9999999, 9999999),
+                z: randRangeSeeded(rng, -9999999, 9999999),
             },
             rotation: {
-                x: faker.number.float({ min: -9999999, max: 9999999 }),
-                y: faker.number.float({ min: -9999999, max: 9999999 }),
-                z: faker.number.float({ min: -9999999, max: 9999999 }),
-                w: faker.number.float({ min: -9999999, max: 9999999 }),
+                x: randRangeSeeded(rng, -9999999, 9999999),
+                y: randRangeSeeded(rng, -9999999, 9999999),
+                z: randRangeSeeded(rng, -9999999, 9999999),
+                w: randRangeSeeded(rng, -9999999, 9999999),
             },
         };
-    }).map((v) => JSON.parse(JSON.stringify(v))); // force shape loss
+    });
 }

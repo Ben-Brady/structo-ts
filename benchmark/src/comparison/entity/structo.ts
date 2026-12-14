@@ -1,6 +1,7 @@
 import { st } from "@nnilky/structo";
 import type { EncoderImplementation } from "../lib.ts";
 import type { Entity } from "./index.ts";
+import { fastArray } from "./fastArray.ts";
 
 const Quaternion = st.fastObject({
     w: st.f32(),
@@ -23,7 +24,7 @@ const Entity = st.fastObject({
     rotation: Quaternion,
 });
 
-const EntityList = st.array(st.u32(), Entity);
+const EntityList = fastArray(st.u32(), Entity);
 
 export const entityStructo: EncoderImplementation<Entity[]> = {
     name: "structo",
