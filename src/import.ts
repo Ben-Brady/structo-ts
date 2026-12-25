@@ -8,6 +8,10 @@ export type {
 } from "./types.ts";
 export { write, type WriteOptions } from "./functions/write/write.ts";
 export { writeInto, type WriteIntoOptions } from "./functions/writeInto/writeInto.ts";
+export {
+    createWriteArena,
+    type WriteArena,
+} from "./functions/createWriteArena/createWriteArena.ts";
 export { read } from "./functions/read/read.ts";
 export { createReaderContext } from "./functions/createReaderContext/createReaderContext.ts";
 export { estimateSize } from "./functions/estimateSize/estimateSize.ts";
