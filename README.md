@@ -6,13 +6,12 @@ Create performant binary serialisers with zod style defintions.
 | - | - | - |
 
 - Web & Node.js/Bun compatible
+- No Build Step
+- User Definable Format
 - Extremely Fast!
-    - [benchmarks](./benchmark) shows similar performance better performance than over libraries
-    - Similar performance to hand written serializationn
+    - Similar performance to codegen based libraries.
 - Pure Javascript, base size is <1KB and each datatype is a few hundred bytes
-    - Each serializer is completely seperate from the base library, meaning you only pay for what you use.
-- No build step
-- No fixed format
+    - Only pay for what you use, each serializer is completely seperated from the base library.
 - Extendable with your own custom datatypes, all the included types are built using only exported utilities
 
 ```bash
