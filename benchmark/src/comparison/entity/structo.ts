@@ -26,11 +26,12 @@ const Entity = st.fastObject({
 
 const EntityList = fastArray(st.u32(), Entity);
 
+const arena = st.createWriterArena();
 export const entityStructo: EncoderImplementation<Entity[]> = {
     name: "structo",
     baseline: true,
     encode(entities: Entity[]) {
-        return st.write(EntityList, entities);
+        return arena.write(EntityList, entities);
     },
     decode(bytes): Entity[] {
         return st.read(EntityList, bytes, { disableErrorReporting: true });

@@ -10,11 +10,12 @@ const User = st.fastObject({
 
 const UserList = st.array(st.u32(), User);
 
+const arena = st.createWriterArena();
 export const userStructo: EncoderImplementation<User[]> = {
     name: "structo",
     baseline: true,
     encode(value) {
-        const buffer = st.write(UserList, value, { disableErrorReporting: true });
+        const buffer = arena.write(UserList, value, { disableErrorReporting: true });
         return new Uint8Array(buffer);
     },
     decode(data) {
