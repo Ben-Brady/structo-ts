@@ -15,7 +15,7 @@
  */
 export function assertInRange<T extends number | bigint>(value: T, start: T, end: T) {
     if (value < start || value >= end) {
-        throw new Error(`${value} is outside range of ${start}-${end}`);
+        error(`${value} is outside range of ${start}-${end}`);
     }
 }
 
@@ -32,7 +32,7 @@ export function assertInRange<T extends number | bigint>(value: T, start: T, end
  */
 export function assertNonNegative<T extends number | bigint>(value: T) {
     if (value < 0) {
-        throw new Error(`${value} is negative`);
+        error(`${value} is negative`);
     }
 }
 
@@ -60,7 +60,7 @@ export function assertIsType(
         | "function",
 ) {
     if (typeof value != type) {
-        throw new Error(`${value} was of type "${typeof value}", expected "${type}"`);
+        error(`${value} was of type "${typeof value}", expected "${type}"`);
     }
 }
 
@@ -77,7 +77,7 @@ export function assertIsType(
  */
 export function assertIsEqual(actual: any, expected: any) {
     if (expected != actual) {
-        throw new Error(`value was not ${expected}, got ${actual}`);
+        error(`value was not ${expected}, got ${actual}`);
     }
 }
 
@@ -94,7 +94,7 @@ export function assertIsEqual(actual: any, expected: any) {
  */
 export function assertInteger(value: number) {
     if (!Number.isInteger(value)) {
-        throw new Error(`${value} is not an integer`);
+        error(`${value} is not an integer`);
     }
 }
 
@@ -111,6 +111,14 @@ export function assertInteger(value: number) {
  */
 export function assertSupported(value: any, name: string) {
     if (!value) {
-        throw new Error(`Your client does not support ${name}`);
+        error(`Your client does not support ${name}`);
     }
+}
+
+export class StructoError extends Error {
+    name = "StructoError";
+}
+
+export function error(msg: string): never {
+    throw new StructoError(msg);
 }

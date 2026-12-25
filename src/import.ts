@@ -40,6 +40,7 @@ export { createReference } from "./memory/createReference/createReference.ts";
 export { createRememberedValue } from "./memory/createRememberedValue/createRememberedValue.ts";
 
 export { string } from "./values/bytes/string/string.ts";
+export { sentinelString } from "./values/bytes/sentinelString/sentinelString.ts";
 export { bytes } from "./values/bytes/bytes/bytes.ts";
 export { fixedBytes } from "./values/bytes/fixedBytes/fixedBytes.ts";
 
@@ -70,4 +71,4 @@ export { asFallibleType } from "./transforms/asFallibleType/asFallibleType.ts";
  */
 export * as helpers from "./helpers.ts";
 
-export { asciiLiteral, fixedAscii } from "./recipes.ts";
+export { asciiLiteral, fixedAscii, cString } from "./recipes.ts";
