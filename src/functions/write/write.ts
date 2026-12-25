@@ -1,9 +1,12 @@
 import type { Serializer, WriterContext } from "../../types.ts";
 import { throwSerializationError } from "../utils.ts";
 
-const scratch = new ArrayBuffer(4096, { maxByteLength: 1024 * 1024 * 512 });
-const scratchBytes = new Uint8Array(scratch);
-const scratchView = new DataView(scratch);
+let depth = 0;
+const scratches: [
+    scratch: ArrayBuffer, //
+    bytes: Uint8Array,
+    view: DataView,
+][] = [];
 
 /**
  * The options used for `write`
@@ -67,16 +70,22 @@ export function write<T>(
         initialSize = 0;
     }
 
+    if (depth >= scratches.length) {
+        const buffer = new ArrayBuffer(4096, { maxByteLength: 1024 * 1024 * 1024 * 4 });
+        scratches.push([buffer, new Uint8Array(buffer), new DataView(buffer)]);
+    }
+
+    const [buffer, bytes, view] = scratches[depth++];
     const path: (string | number)[] = [];
     let byteLength = initialSize || 4096;
-    const oldSize = scratch.byteLength;
-    scratch.resize(byteLength);
-    new Uint8Array(scratch, 0, Math.min(oldSize, byteLength)).fill(0);
+    const oldSize = buffer.byteLength;
+    buffer.resize(byteLength);
+    new Uint8Array(buffer, 0, Math.min(oldSize, byteLength)).fill(0);
 
     const ctx: WriterContext = {
         offset: 0,
-        bytes: scratchBytes,
-        view: scratchView,
+        bytes,
+        view,
 
         pushPath: options?.disableErrorReporting
             ? () => {} //
@@ -87,8 +96,8 @@ export function write<T>(
 
         reserve: (length: number) => {
             if (length <= 0) return;
-            while (ctx.offset + length > scratch.byteLength) {
-                scratch.resize(scratch.byteLength << 1);
+            while (ctx.offset + length > buffer.byteLength) {
+                buffer.resize(buffer.byteLength << 1);
             }
         },
     };
@@ -97,6 +106,8 @@ export function write<T>(
         serializer.write(ctx, value);
     } catch (err) {
         throwSerializationError(err, path);
+    } finally {
+        depth--;
     }
 
     return ctx.bytes.slice(0, ctx.offset);

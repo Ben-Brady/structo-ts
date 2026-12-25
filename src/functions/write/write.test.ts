@@ -31,7 +31,7 @@ describe("st.write", () => {
     it("returns new buffer each time", () => {
         const a = st.write(st.u32(), 1);
         const b = st.write(st.u32(), 1);
-        expect(a).not.toBe(b);
+        expect(a.buffer).not.toBe(b.buffer);
     });
 
     it("Writes with zero sized type", () => {
