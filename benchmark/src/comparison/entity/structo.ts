@@ -26,7 +26,7 @@ const Entity = st.fastObject({
 
 const EntityList = fastArray(st.u32(), Entity);
 
-const arena = st.createWriterArena();
+const arena = st.createWriteArena();
 export const entityStructo: EncoderImplementation<Entity[]> = {
     name: "structo",
     baseline: true,

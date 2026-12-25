@@ -10,7 +10,7 @@ const User = st.fastObject({
 
 const UserList = st.array(st.u32(), User);
 
-const arena = st.createWriterArena();
+const arena = st.createWriteArena();
 export const userStructo: EncoderImplementation<User[]> = {
     name: "structo",
     baseline: true,
