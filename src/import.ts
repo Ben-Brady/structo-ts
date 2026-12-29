@@ -75,4 +75,4 @@ export { asFallibleType } from "./transforms/asFallibleType/asFallibleType.ts";
  */
 export * as helpers from "./helpers.ts";
 
-export { asciiLiteral, fixedAscii, cString } from "./recipes.ts";
+export { asciiLiteral, fixedAscii } from "./recipes.ts";

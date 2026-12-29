@@ -7,11 +7,11 @@ const { assertEncodesAndDecodes, assertEncodeThrows, assertEncodesAsSize } =
 describe("st.sentinelString", () => {
     it("encode correctly", () => {
         assertEncodesAndDecodes({
-            serializer: st.cString(),
+            serializer: st.sentinelString(0),
             value: "foo",
         });
         assertEncodesAsSize({
-            serializer: st.cString(),
+            serializer: st.sentinelString(0),
             value: "foo",
             size: 4,
         });
@@ -19,25 +19,25 @@ describe("st.sentinelString", () => {
 
     it("works on empty strings", () => {
         assertEncodesAndDecodes({
-            serializer: st.cString(),
+            serializer: st.sentinelString(0),
             value: "",
         });
     });
 
     it("supports characters past UTF-16", () => {
-        const serializer = st.cString();
+        const serializer = st.sentinelString(0);
         assertEncodesAndDecodes({ serializer, value: "𰀇".repeat(20) });
     });
 
     it("errors on numbers", () => {
         assertEncodeThrows({
-            serializer: st.cString(),
+            serializer: st.sentinelString(0),
             value: 8,
         });
     });
 
     it("works on long strings", () => {
-        const serializer = st.cString();
+        const serializer = st.sentinelString(0);
         const value = "A".repeat(2 ** 20);
         const parsedData = st.read(serializer, st.write(serializer, value));
 
