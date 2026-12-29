@@ -17,12 +17,14 @@ import { st } from "../../index.ts";
  * @group Memory
  */
 export function padding(size: number): st.Serializer<undefined> {
+    const bytes = Array.from({ length: 0 }, () => 0);
     return {
         size,
         read: (ctx) => {
             ctx.offset += size;
         },
         write: (ctx) => {
+            ctx.bytes.set(bytes, ctx.offset);
             ctx.offset += size;
         },
     };
